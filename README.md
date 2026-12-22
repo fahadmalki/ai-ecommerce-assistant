@@ -1,6 +1,6 @@
 # E-Commerce AI Assistant
 
-A lab project for the **Building AI Agent Systems** course (Days 1 to 3), by **Fahad Almalki**.
+A lab project for the **Building AI Agent Systems** course, by **Fahad Almalki**.
 It takes the building blocks from the course labs and adapts them to an Arabic and English customer support assistant for an online store.
 
 <h2 align="center">
@@ -13,7 +13,7 @@ It takes the building blocks from the course labs and adapts them to an Arabic a
 
 ## ملخص بالعربي
 
-مشروع تطبيقي على لابات دورة Building AI Agent Systems (الأيام 1 إلى 3)، يحوّل خطواتها إلى مساعد خدمة عملاء لمتجر إلكتروني بالعربي والإنجليزي. يغطي حساب التوكنز والتكلفة، والتحقق من البيانات وتصحيحها، وتتبع الطلبات، والبحث في سياسة الإرجاع، والتحقق من المراجع. الردود والطلبات بيانات تجريبية، ولم يُربط المشروع بنموذج لغوي بعد.
+مشروع تطبيقي على لابات دورة Building AI Agent Systems، يحوّل خطواتها إلى مساعد خدمة عملاء لمتجر إلكتروني بالعربي والإنجليزي. يغطي حساب التوكنز والتكلفة، والتحقق من البيانات وتصحيحها، وتتبع الطلبات، والبحث في سياسة الإرجاع، والتحقق من المراجع. الردود والطلبات بيانات تجريبية، ولم يُربط المشروع بنموذج لغوي بعد.
 
 ## Files
 
@@ -25,16 +25,16 @@ It takes the building blocks from the course labs and adapts them to an Arabic a
 
 ## What it covers
 
-| Day | Topic | In this project |
-|---|---|---|
-| 1 | Tokens, cost and latency | Compares Arabic, English, Arabizi and mixed text, then estimates cost for 100 stores |
-| 1 | API formats | The same tool call in Chat Completions, Responses and Messages |
-| 1 | Prompts and reliability | Two prompt versions tested in Arabic and English, simulated streaming, retries and a fallback model |
-| 2 | Structured data | A Pydantic schema for customer messages, with order IDs such as `ORD12345` |
-| 2 | Repair loop | Invalid data is retried, then sent to a person if it still fails |
-| 3 | Text preparation | Arabic normalisation, and splitting the return policy into sections in Arabic and English |
-| 3 | Search | BM25 keywords, vectors, and a hybrid of both, scored separately in Arabic and English |
-| 3 | Citations | An answer is accepted only if its source exists, is in force and supports it |
+| Topic | In this project |
+|---|---|
+| Tokens, cost and latency | Compares Arabic, English, Arabizi and mixed text, then estimates cost for 100 stores |
+| API formats | The same tool call in Chat Completions, Responses and Messages |
+| Prompts and reliability | Two prompt versions tested in Arabic and English, simulated streaming, retries and a fallback model |
+| Structured data | A Pydantic schema for customer messages, with order IDs such as `ORD12345` |
+| Repair loop | Invalid data is retried, then sent to a person if it still fails |
+| Text preparation | Arabic normalisation, and splitting the return policy into sections in Arabic and English |
+| Search | BM25 keywords, vectors, and a hybrid of both, scored separately in Arabic and English |
+| Citations | An answer is accepted only if its source exists, is in force and supports it |
 
 The project also includes an order tracking tool with a time limit, and a comparison of a fixed workflow with a tool loop.
 
