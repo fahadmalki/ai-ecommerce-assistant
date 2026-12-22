@@ -20,7 +20,7 @@ It takes the building blocks from the course labs and adapts them to an Arabic a
 | File | What it is |
 |---|---|
 | `AI-Ecommerce.py` | The project code, exported from Google Colab |
-| `index.html` | An interactive demo that runs in the browser, with nothing to install |
+| `index.html` | An interactive demo in Arabic and English that runs in the browser, with nothing to install |
 | `README.md` | This page |
 
 ## What it covers
@@ -29,10 +29,10 @@ It takes the building blocks from the course labs and adapts them to an Arabic a
 |---|---|---|
 | 1 | Tokens, cost and latency | Compares Arabic, English, Arabizi and mixed text, then estimates cost for 100 stores |
 | 1 | API formats | The same tool call in Chat Completions, Responses and Messages |
-| 1 | Prompts and reliability | Two tested prompt versions, simulated streaming, retries and a fallback model |
+| 1 | Prompts and reliability | Two prompt versions tested in Arabic and English, simulated streaming, retries and a fallback model |
 | 2 | Structured data | A Pydantic schema for customer messages, with order IDs such as `ORD12345` |
 | 2 | Repair loop | Invalid data is retried, then sent to a person if it still fails |
-| 3 | Text preparation | Arabic normalisation, and splitting the return policy into sections |
+| 3 | Text preparation | Arabic normalisation, and splitting the return policy into sections in Arabic and English |
 | 3 | Search | BM25 keywords, vectors, and a hybrid of both, scored separately in Arabic and English |
 | 3 | Citations | An answer is accepted only if its source exists, is in force and supports it |
 
@@ -40,7 +40,7 @@ The project also includes an order tracking tool with a time limit, and a compar
 
 ## Run it
 
-**Demo:** open the live link above, or download `index.html` and double-click it.
+**Demo:** open the live link above, or download `index.html` and double-click it. It opens in Arabic, and a switch at the top changes the whole page to English. Add `?lang=en` to the link to open it in English.
 
 **Code, in [Google Colab](https://colab.research.google.com):**
 
@@ -51,19 +51,21 @@ The file contains notebook commands (`!pip`, `display`), so `python AI-Ecommerce
 
 ## Results
 
-These results come from a full run in Google Colab, except the order tracking row, which was checked in a separate local run after its time limit was raised from 0.15 to 0.25 seconds.
+All results in this section come from one full run of `AI-Ecommerce.py` in Google Colab. The "before" scores mentioned under Policy search come from an earlier Colab run, when the policy was in English only.
 
 ### Policy search
 
 | Method | Right section first, English | Mean reciprocal rank, English | Right section first, Arabic |
 |---|---|---|---|
-| BM25 keywords | 60% | 0.74 | 20% |
+| BM25 keywords | 50% | 0.68 | 60% |
 | Vectors | 80% | 0.88 | 20% |
-| Hybrid | 80% | 0.85 | 20% |
+| Hybrid | 80% | 0.85 | 60% |
 
-- Measured on 10 English and 5 Arabic questions, over 5 policy sections written in English.
+- Measured on 10 English and 5 Arabic questions, over 10 sections: the same 5 policy sections in English and in Arabic.
 - Vectors and hybrid beat keywords in English.
-- Arabic search does not work yet: hybrid search returned the first section for every Arabic question, which is right for only one of the five.
+- Adding the Arabic sections raised Arabic keyword and hybrid search from 20% to 60%. Hybrid search still misses two of the five Arabic questions.
+- The same change lowered English keyword search from 60% to 50%, because the extra sections change how much each word counts. English vectors and hybrid search stayed at 80%.
+- Arabic vector search stayed at 20%, because the embedding model is aimed at English.
 
 ### Tokens, cost and latency
 
@@ -83,7 +85,7 @@ Costs assume 100 stores with 200 messages a day each, and example prices per mil
 
 | Check | Result |
 |---|---|
-| Prompt tests passed, V1 / V2 | 2 of 2 / 1 of 2, so V1 is kept |
+| Prompt tests passed in both languages, V1 / V2 | 4 of 4 / 2 of 4, so V1 is kept |
 | Valid customer messages | 17 of 20 (85%), below the 91% target |
 | Repair loop | Valid on the fifth attempt |
 | Citation to an outdated policy | Rejected |
@@ -91,7 +93,8 @@ Costs assume 100 stores with 200 messages a day each, and example prices per mil
 
 - Three of the 20 customer messages are invalid on purpose, to show that the schema rejects them.
 - These checks run on sample replies written in the code, not on model output.
-- The demo was built from an earlier version of the code, so some of its examples and search scores differ from these results.
+- The demo uses the same policy sections and numbers as the code. Its keyword search runs in the browser. Vector scores are stored for the English questions only, and the combined results for Arabic questions are copied from the Colab run.
+- In the demo's chat, Arabic answers are the Arabic policy sections from the code, but word rules written for the demo choose the section, not the search measured above.
 
 ## Limitations and next steps
 

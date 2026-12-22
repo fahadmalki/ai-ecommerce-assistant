@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <title>E-commerce assistant lab demo</title>
-<meta name="claude:search" content="Interactive demo of a lab about an Arabic and English online store support assistant. Send a chat message and watch search, citation checks, order lookup and ticket validation run beside it, then adjust token costs, retries, repairs and policy search. Minimal light styling in white, grey and beige with black text and small petrol and clay accents. Also known as a customer support chatbot demo or RAG lab walkthrough.">
-<meta name="description" content="Interactive demo of an Arabic and English store support assistant lab.">
+<meta name="claude:search" content="Interactive demo of a lab about an Arabic and English online store support assistant. Switch the whole page between Arabic and English, send a chat message in either language and watch search, citation checks, order lookup and ticket validation run beside it, then adjust token costs, retries, repairs and policy search. Minimal light styling in white, grey and beige with black text and small petrol and clay accents. Also known as a customer support chatbot demo or RAG lab walkthrough.">
+<meta name="description" content="عرض تفاعلي لمساعد خدمة عملاء بالعربي والإنجليزي. Interactive demo of an Arabic and English store support assistant lab.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light;--fill:#d9ccb7;--strong:#868179;--pet:#2c6468;--pet2:#dbe8e5;--clay:#a94f33;--clay2:#f7e6de;--bg:#fff;--ink:#141413;--soft:#605d58;--sun:#e8dfd0;--pale:#f7f4ee;--tint:#f4efe6;--line:#e2dcd1;--track:#e6e2da;--mid:#cbc6bd;--edge:#8a857c;--deep:#ededeb;--card:#fff;--lift:0 0 0 1px rgb(20 20 19/.07),0 18px 40px -26px rgb(0 0 0/.35)}
@@ -14,8 +14,9 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:500;line-height:1.12;text-wrap:balance}
 h1{font-size:clamp(34px,4.6vw,58px)}h2{font-size:clamp(28px,3.4vw,44px)}h3{font-size:19px;line-height:1.3}
 p{max-width:64ch;text-wrap:pretty}h2+p{margin-top:12px;font-size:17px;color:var(--soft)}h3+p{margin-top:6px;color:var(--soft)}
 .deep h2+p,.sun h2+p{color:inherit}
-.band>.note{max-width:1200px}.note{margin-top:28px;color:var(--soft)}.sun .note{color:var(--ink)}
-[lang=ar]{line-height:1.75;font-size:1.06em}
+html[lang=ar] .msg:lang(ar){line-height:1.7}.band>.note{max-width:1200px}.note{margin-top:28px;color:var(--soft)}.sun .note{color:var(--ink)}
+:where(html:not([lang=ar])) [lang=ar]{line-height:1.75;font-size:1.06em}
+:lang(ar){letter-spacing:0!important}html[lang=ar] body{font-size:17px;line-height:1.75}html[lang=ar] :is(h1,h2){line-height:1.4;font-weight:600}html[lang=ar] h3{line-height:1.5}html[lang=ar] :is(h1,.arh){font-size:clamp(30px,4vw,50px)}html[lang=ar] h2{font-size:clamp(26px,3vw,40px)}html[lang=ar] .arh{font-weight:500;text-align:right}[lang=en]{unicode-bidi:isolate}
 .hero{padding-block:clamp(28px,2.6vw,38px)}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:4px 32px;flex-wrap:wrap}
 .top .arh{font-weight:600;font-size:clamp(28px,3.7vw,46px);line-height:1.4}
@@ -31,12 +32,12 @@ button:active{transform:translateY(1px)}
 :focus-visible{outline:3px solid var(--pet);outline-offset:3px}.sun :focus-visible{outline-color:var(--ink)}
 input:not([type=range]),select{width:100%;min-height:50px;border:1.5px solid var(--edge);border-radius:12px;background-color:var(--card);padding:8px 14px;font-size:16px;margin-top:6px}
 select{appearance:none;padding-inline-end:44px;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:7px 7px;background-position:right 23px center,right 16px center;background-repeat:no-repeat}
-select[dir=rtl]{background-position:left 16px center,left 23px center}
+[dir=rtl] select:not([dir=ltr]),select[dir=rtl]{background-position:left 16px center,left 23px center}
 option{background:var(--card);color:var(--ink)}
 label{display:block;font-size:15px;font-weight:500}label b{float:inline-end;font-weight:600;font-variant-numeric:tabular-nums}
-input[type=range]{appearance:none;width:100%;height:44px;margin:0;display:block;background:none;cursor:pointer;--f:0%}
-input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--pet) var(--f),var(--line) var(--f))}
-input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--pet) var(--f),var(--line) var(--f))}
+[dir=rtl]{--way:270deg}input[type=range]{appearance:none;width:100%;height:44px;margin:0;display:block;background:none;cursor:pointer;--f:0%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(var(--way,90deg),var(--pet) var(--f),var(--line) var(--f))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(var(--way,90deg),var(--pet) var(--f),var(--line) var(--f))}
 input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:var(--card);border:7px solid var(--pet);box-shadow:0 2px 6px rgb(60 35 0/.3)}
 input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--card);border:7px solid var(--pet)}
 .skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:16px;top:8px;background:var(--card);padding:12px;z-index:9;border-radius:10px}
@@ -53,18 +54,18 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 .chat .chips{padding:0 24px 24px}.chat .chips button{border-color:transparent;background:var(--tint);text-align:start}
 @media(hover:hover){.chat .chips button:hover{border-color:var(--edge)}}
 #trace{list-style:none;margin:0;padding:24px 24px 0;flex:1;display:flex;flex-direction:column}
-#trace li{flex:0 1 112px;position:relative;padding:0 0 18px 44px;animation:in .25s both}
-#trace li::before{content:"";position:absolute;left:13px;top:32px;bottom:5px;width:2px;background:var(--line)}#trace li:last-child::before{display:none}
-.ic{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pet2);color:var(--pet);flex:none}.ic.x{background:var(--clay2);color:var(--clay)}
+#trace li{flex:0 1 112px;position:relative;padding-block:0 18px;padding-inline:44px 0;animation:in .25s both}
+#trace li::before{content:"";position:absolute;inset-inline-start:13px;top:32px;bottom:5px;width:2px;background:var(--line)}#trace li:last-child::before{display:none}
+.ic{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pet2);color:var(--pet);flex:none}.ic.n{background:var(--deep);color:var(--soft)}.ic.x{background:var(--clay2);color:var(--clay)}
 .ic svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-#trace .ic{position:absolute;left:0;top:-1px}#trace b{display:block;font-weight:600;line-height:1.5}#trace li>span:last-child{overflow-wrap:anywhere;color:var(--soft)}
+#trace .ic{position:absolute;inset-inline-start:0;top:-1px}#trace b{display:block;font-weight:600;line-height:1.5}#trace li>span:last-child{overflow-wrap:anywhere;color:var(--soft)}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 .foot{flex:none!important;padding:14px 24px 12px;border-top:1px solid var(--line)}
 .yes,.no{color:var(--ink);font-weight:600}
 .row{margin-top:20px}.row:first-child{margin-top:0}.row>div{display:flex;justify-content:space-between;gap:16px;align-items:baseline}.row b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}.row small{display:block;font-size:15px;color:var(--soft)}
 .row i{display:block;height:14px;margin-top:8px;background:var(--track);border-radius:7px;overflow:hidden}.row u{display:block;height:100%;border-radius:7px;background:var(--mid);transition:width .25s}.row.hot u{background:var(--pet)}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--strong)}
-.figs div{padding:20px 20px 0 0}.figs div+div{padding-inline-start:20px;border-inline-start:1px solid var(--line)}
+.figs div{padding-block:20px 0;padding-inline:0 20px}.figs div+div{padding-inline-start:20px;border-inline-start:1px solid var(--line)}
 .figs strong{display:block;letter-spacing:-.025em;font-size:clamp(28px,3.4vw,48px);line-height:1.15;font-weight:500;font-variant-numeric:tabular-nums}.figs span{font-size:15px;color:var(--soft)}
 .fields{display:grid;gap:18px;align-content:start}h3+.fields,h3+p+.chips,h3+.chips{margin-top:18px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;background:var(--tint);border:1px solid var(--line);border-radius:14px}
@@ -83,16 +84,17 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 .big{font-size:clamp(64px,9vw,120px);line-height:1;font-weight:500;letter-spacing:-.045em}
 .deep .row i{background:#fff}.deep .row{margin-top:26px}.deep :focus-visible{outline-color:var(--ink)}
 .big+p{margin-top:10px}.deep .two{align-items:center}
-pre{background:var(--pale);border:1px solid var(--line);padding:20px 24px;border-radius:14px;overflow-x:auto;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;margin:20px 0 0}
+pre{direction:ltr;text-align:left;background:var(--pale);border:1px solid var(--line);padding:20px 24px;border-radius:14px;overflow-x:auto;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;margin:20px 0 0}
 .apis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}.apis>div{display:flex;flex-direction:column}.apis pre{flex:1;margin-top:12px;white-space:pre-wrap;word-break:break-all;font-size:14px;padding:18px 20px}
 .pairs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px 16px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:18px;direction:rtl}.pairs span:nth-child(3n+2){color:var(--soft)}
 #why{margin-top:auto;padding-top:20px;color:var(--soft)}#left{display:flex;flex-direction:column;gap:18px}
 #retJson.one{grid-template-columns:minmax(0,1fr)}#retJson h3{display:flex;align-items:center;gap:12px}#retJson pre{margin-top:16px;white-space:pre-wrap;overflow-wrap:anywhere}
 nav{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
 nav>div{max-width:1200px;margin:auto;height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.mode{flex:none;width:190px}.mode button{min-height:44px;font-size:15px;line-height:1.4}.mode button[aria-pressed=true]{background:var(--pet2);box-shadow:0 0 0 1px var(--pet)}
 .logo{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;font-weight:600;min-height:44px;white-space:nowrap}.logo svg{width:32px;height:32px;flex:none}
 .links{display:flex;gap:2px;margin-inline-end:-12px}.links a{color:var(--soft);text-decoration:none;font-size:15px;padding:0 12px;height:64px;display:flex;align-items:center;border-bottom:2px solid transparent;border-top:2px solid transparent}
-.links a[aria-current]{color:var(--ink);border-bottom-color:var(--pet)}@media(hover:hover){.links a:hover{color:var(--ink)}}@media(max-width:940px){.links{display:none}}
+.links a[aria-current]{color:var(--ink);border-bottom-color:var(--pet)}@media(hover:hover){.links a:hover{color:var(--ink)}}@media(max-width:1200px){.links{display:none}}@media(max-width:480px){.chat .bar>.other{display:none}html[lang=ar] .top .arh{font-size:22px}nav>div{gap:12px}.logo{gap:9px}.mode{width:172px}}@media(max-width:385px){.logo span{display:none}}@media(max-width:350px){#form button{padding-inline:12px}.big{font-size:56px}.row>div{flex-wrap:wrap}h2{font-size:25px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .who{display:flex;align-items:center;gap:12px}.who svg{width:34px;height:34px;flex:none}
 .try{padding:0 24px 8px;font-size:15px;color:var(--soft)}
@@ -106,69 +108,70 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px)}footer>div{ma
 @media(max-width:860px){.apis{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){padding-inline-start:0;border:0}
  .sun .figs{grid-template-columns:1fr 1fr}.sun .figs div:first-child{grid-column:1/-1}.sun .figs div:nth-child(2){padding-inline-start:0;border:0}.sun .figs div:nth-child(3){padding-inline-start:20px;border-inline-start:1px solid #c4b8a4}
  #ret{flex-direction:column;align-items:stretch}#ret button{min-height:60px;display:flex;justify-content:space-between;align-items:center;width:100%}#ret>span{flex:none!important;width:2px;min-width:0;height:36px;margin-inline-start:28px}#ret .st{margin:0}#ret>span em{inset:auto;inset-inline-start:16px;top:5px;white-space:nowrap}}
-@media(max-width:480px){#log{padding-inline:16px;height:280px;flex-basis:280px}.bar{padding-inline:16px}#form,.chat .chips{padding-inline:16px}#trace,.foot{padding-inline:16px}.seg.wrap{grid-auto-flow:row}.seg button{padding-inline:6px;font-size:14px}.res{grid-template-columns:minmax(0,1fr);gap:2px}.res dd{margin-bottom:12px}}
+@media(max-width:480px){#log{padding-inline:16px;height:280px;flex-basis:280px}.bar{padding-inline:16px}#form,.chat .chips{padding-inline:16px}#trace,.foot{padding-inline:16px}.seg button{padding-inline:6px;font-size:14px}.res{grid-template-columns:minmax(0,1fr);gap:2px}.res dd{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<a class="skip" href="#main">Skip to the demo</a>
-<nav aria-label="Sections"><div><a class="logo" href="#chat"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e8dfd0"/><path d="M9 12.5h14l-1 9a2 2 0 0 1-2 1.8h-4.2L12 26v-2.7a2 2 0 0 1-2-1.8z" fill="#fff" stroke="#141413" stroke-width="1.6" stroke-linejoin="round"/><path d="M12.6 12.3V11a3.4 3.4 0 0 1 6.8 0v1.3" fill="none" stroke="#141413" stroke-width="1.6"/><path d="M13.4 17.8l1.9 1.9 3.4-3.6" fill="none" stroke="#2c6468" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Assistant lab</span></a><div class="links"><a href="#chat">Chat</a><a href="#costs">Cost</a><a href="#search">Search</a><a href="#data">Data checks</a><a href="#retries">Retries</a><a href="#sources">Sources</a><a href="#workflow">Workflow</a><a href="#formats">Formats</a></div></div></nav>
+<a class="skip" href="#main" data-ar="انتقل إلى العرض">Skip to the demo</a>
+<nav aria-label="Sections" data-ar-label="أقسام الصفحة"><div><a class="logo" href="#chat"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e8dfd0"/><path d="M9 12.5h14l-1 9a2 2 0 0 1-2 1.8h-4.2L12 26v-2.7a2 2 0 0 1-2-1.8z" fill="#fff" stroke="#141413" stroke-width="1.6" stroke-linejoin="round"/><path d="M12.6 12.3V11a3.4 3.4 0 0 1 6.8 0v1.3" fill="none" stroke="#141413" stroke-width="1.6"/><path d="M13.4 17.8l1.9 1.9 3.4-3.6" fill="none" stroke="#2c6468" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-ar="مختبر المساعد">Assistant lab</span></a><div class="links"><a href="#chat" data-ar="المحادثة">Chat</a><a href="#costs" data-ar="التكلفة">Cost</a><a href="#search" data-ar="البحث">Search</a><a href="#data" data-ar="فحص البيانات">Data checks</a><a href="#retries" data-ar="المحاولات">Retries</a><a href="#sources" data-ar="المراجع">Sources</a><a href="#workflow" data-ar="سير العمل">Workflow</a><a href="#formats" data-ar="الصيغ">Formats</a></div><div class="seg mode" role="group" aria-label="Page language" data-ar-label="لغة الصفحة"><button type="button" id="toAr" lang="ar">العربية</button><button type="button" id="toEn" lang="en">English</button></div></div></nav>
 <main id="main">
 <section id="chat" class="band sun hero">
- <div class="top"><h1>E-Commerce AI Assistant</h1><div class="arh" lang="ar" dir="rtl">مساعد المتجر الذكي</div></div>
- <p>Send a message in Arabic or English and see what each step of the lab does with it.</p>
+ <div class="top"><h1 data-ar="مساعد المتجر الذكي">E-Commerce AI Assistant</h1><div class="arh other" data-ar="E-Commerce AI Assistant">مساعد المتجر الذكي</div></div>
+ <p data-ar="اكتب رسالة بالعربي أو الإنجليزي وشاهد ما تفعله كل خطوة من المختبر بها.">Send a message in Arabic or English and see what each step of the lab does with it.</p>
  <div class="two" style="margin-top:24px">
-  <div class="box chat"><div class="bar"><span class="who"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e8dfd0"/><path d="M9 12.5h14l-1 9a2 2 0 0 1-2 1.8h-4.2L12 26v-2.7a2 2 0 0 1-2-1.8z" fill="#fff" stroke="#141413" stroke-width="1.6" stroke-linejoin="round"/><path d="M12.6 12.3V11a3.4 3.4 0 0 1 6.8 0v1.3" fill="none" stroke="#141413" stroke-width="1.6"/><path d="M13.4 17.8l1.9 1.9 3.4-3.6" fill="none" stroke="#2c6468" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Store support</span><span lang="ar" dir="rtl">خدمة العملاء</span></div>
-   <div id="log" aria-live="polite" tabindex="0" role="log" aria-label="Conversation"></div>
-   <form id="form"><label for="say">Your message</label><div><input id="say" autocomplete="off" dir="auto" maxlength="200" enterkeyhint="send"><button class="go">Send</button></div></form>
-   <p class="try">Try one of these</p><div class="chips" id="chips"></div></div>
-  <div class="box"><div class="bar"><h2 style="font-size:17px;font-weight:600;letter-spacing:0">What just happened</h2></div><ol id="trace"></ol>
-   <div class="foot"><label for="tmo">Order service time limit <b id="tmoV"></b></label><input type="range" id="tmo" min="0.05" max="2" step="0.05" value="0.15"></div></div>
+  <div class="box chat"><div class="bar"><span class="who"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e8dfd0"/><path d="M9 12.5h14l-1 9a2 2 0 0 1-2 1.8h-4.2L12 26v-2.7a2 2 0 0 1-2-1.8z" fill="#fff" stroke="#141413" stroke-width="1.6" stroke-linejoin="round"/><path d="M12.6 12.3V11a3.4 3.4 0 0 1 6.8 0v1.3" fill="none" stroke="#141413" stroke-width="1.6"/><path d="M13.4 17.8l1.9 1.9 3.4-3.6" fill="none" stroke="#2c6468" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-ar="خدمة العملاء">Store support</span></span><span class="other" data-ar="Store support">خدمة العملاء</span></div>
+   <div id="log" aria-live="polite" tabindex="0" role="log" aria-label="Conversation" data-ar-label="المحادثة"></div>
+   <form id="form"><label for="say" data-ar="رسالتك">Your message</label><div><input id="say" autocomplete="off" dir="auto" maxlength="200" enterkeyhint="send"><button class="go" data-ar="إرسال">Send</button></div></form>
+   <p class="try" data-ar="جرّب أحد هذه الأمثلة">Try one of these</p><div class="chips" id="chips"></div></div>
+  <div class="box"><div class="bar"><h2 style="font-size:17px;font-weight:600;letter-spacing:0" data-ar="ماذا حدث للتو">What just happened</h2></div><ol id="trace"></ol>
+   <div class="foot"><label for="tmo"><span data-ar="مهلة خدمة الطلبات">Order service time limit</span> <b id="tmoV"></b></label><input type="range" id="tmo" min="0.05" max="2" step="0.05" value="0.25"></div></div>
  </div>
- <p class="note">The checks run live in this page. No language model is connected: replies are fixed sentences or policy lines, and the orders and policies are sample data.</p>
+ <p class="note" data-ar="تعمل الفحوصات مباشرة داخل هذه الصفحة. لا يوجد نموذج لغوي متصل: الردود جمل ثابتة أو نصوص من السياسة، والطلبات والسياسات بيانات تجريبية. الردود العربية عن السياسة هي أقسامها العربية في الكود، ويُختار القسم بقواعد كلمات أضيفت لهذا العرض.">The checks run live in this page. No language model is connected: replies are fixed sentences or policy lines, and the orders and policies are sample data. Arabic policy replies are the Arabic sections in the code, chosen by word rules added for this demo.</p>
 </section>
 
-<section id="costs" class="band"><h2>Arabic costs more tokens than English</h2><p>The same product question, counted with the Qwen3 tokenizer the lab uses.</p>
+<section id="costs" class="band"><h2 data-ar="العربية تستهلك توكنز أكثر من الإنجليزية">Arabic costs more tokens than English</h2><p data-ar="السؤال نفسه عن المنتج، محسوبًا بأداة Qwen3 المستخدمة في المختبر.">The same product question, counted with the Qwen3 tokenizer the lab uses.</p>
  <div class="two"><div class="panel" id="langs"></div>
- <div class="panel fields" style="align-content:space-between"><h3>What a month would cost</h3>
-  <label>Stores <b id="stV"></b><input type="range" id="st" min="10" max="1000" step="10" value="100"></label>
-  <label>Messages per store each day <b id="msV"></b><input type="range" id="ms" min="50" max="1000" step="50" value="200"></label>
-  <label>Reply length in tokens <b id="ouV"></b><input type="range" id="ou" min="20" max="400" step="10" value="80"></label></div></div>
+ <div class="panel fields" style="align-content:space-between"><h3 data-ar="التكلفة خلال شهر">What a month would cost</h3>
+  <label><span data-ar="عدد المتاجر">Stores</span> <b id="stV"></b><input type="range" id="st" min="10" max="1000" step="10" value="100"></label>
+  <label><span data-ar="الرسائل اليومية لكل متجر">Messages per store each day</span> <b id="msV"></b><input type="range" id="ms" min="50" max="1000" step="50" value="200"></label>
+  <label><span data-ar="طول الرد بالتوكنز">Reply length in tokens</span> <b id="ouV"></b><input type="range" id="ou" min="20" max="400" step="10" value="80"></label></div></div>
  <div class="figs" id="cost"></div>
- <p class="note">Uses the lab's average input of 126 tokens and its example prices per million tokens: $0.10 in and $0.40 out for small, $3 in and $15 out for large.</p></section>
+ <p class="note" data-ar="الحساب بمتوسط إدخال المختبر وهو 128 توكن، وبأسعار افتراضية لكل مليون توكن: 0.10$ للإدخال و0.40$ للإخراج في النموذج الصغير، و3$ للإدخال و15$ للإخراج في الكبير.">Uses the lab's average input of 128 tokens and its example prices per million tokens: $0.10 in and $0.40 out for small, $3 in and $15 out for large.</p></section>
 
-<section id="search" class="band pale"><h2>The right policy section, found three ways</h2><p>Compare keyword search, meaning-based vectors, and the two combined.</p>
- <div class="two"><div class="panel" id="left"><label>Test question<select id="q"></select></label>
-  <div class="seg wrap" role="group" aria-label="Policy sections"><button id="setlab">3 sections in the lab index</button><button id="setfive">5 passages it cites</button></div>
+<section id="search" class="band pale"><h2 data-ar="ثلاث طرق للوصول إلى القسم الصحيح من السياسة">The right policy section, found three ways</h2><p data-ar="قارن بين البحث بالكلمات، والمتجهات المبنية على المعنى، والجمع بينهما، في خمسة أقسام بالإنجليزية ونفسها بالعربية.">Compare keyword search, meaning-based vectors, and the two combined, over five sections in English and the same five in Arabic.</p>
+ <div class="two"><div class="panel" id="left"><label><span data-ar="سؤال الاختبار">Test question</span><select id="q"></select></label>
   <div id="ranks" aria-live="polite"></div><p id="why"></p></div>
-  <div class="panel"><h3>How often the right section came first</h3><div id="score"></div></div></div></section>
+  <div class="panel"><h3 data-ar="كم مرة ظهر القسم الصحيح أولًا">How often the right section came first</h3><div id="score"></div></div></div></section>
 
-<section id="data" class="band"><h2>Bad data gets repaired or goes to a person</h2><p>Every customer message has to fit a strict schema before the store acts on it.</p>
- <div class="two"><div class="panel"><h3>Check a record</h3><div class="fields">
-  <label>Color<input id="col" value="رمادي" dir="auto"></label><label>Order date<input id="dat" value="December 24"></label>
-  <label>Complaint type<select id="cmp"></select></label></div><div id="valid" aria-live="polite"></div></div>
- <div class="panel"><h3>Repair loop</h3><p>The model gets five tries and each label here is wrong. Select one to correct it to wrong_item.</p><div class="chips" id="rep"></div><div id="repOut" aria-live="polite"></div></div></div></section>
+<section id="data" class="band"><h2 data-ar="البيانات الخاطئة تُصحَّح أو تُحال إلى موظف">Bad data gets repaired or goes to a person</h2><p data-ar="كل رسالة عميل يجب أن تطابق بنية محددة قبل أن يتعامل معها المتجر.">Every customer message has to fit a strict schema before the store acts on it.</p>
+ <div class="two"><div class="panel"><h3 data-ar="افحص سجلًا">Check a record</h3><div class="fields">
+  <label><span data-ar="رقم الطلب">Order ID</span><input id="oid" dir="ltr" value="ORD12345" autocomplete="off" spellcheck="false"></label><label><span data-ar="اللون">Color</span><input id="col" value="رمادي" dir="auto"></label><label><span data-ar="تاريخ الطلب">Order date</span><input id="dat" dir="ltr" value="December 24"></label>
+  <label><span data-ar="نوع الشكوى">Complaint type</span><select id="cmp" dir="ltr"></select></label></div><div id="valid" aria-live="polite"></div></div>
+ <div class="panel"><h3 data-ar="حلقة التصحيح">Repair loop</h3><p data-ar="للنموذج خمس محاولات، والتصنيف الخامس فقط صحيح. اختر أي تصنيف لتغييره.">The model gets five tries, and only the fifth label is right. Select a label to change it.</p><div class="chips" id="rep"></div><div id="repOut" aria-live="polite"></div></div></div></section>
 
-<section id="retries" class="band sun"><h2>When the model fails, the shopper still gets a reply</h2><p>Select an attempt to change its status code. The wait doubles after each failure.</p>
+<section id="retries" class="band sun"><h2 data-ar="إذا تعطل النموذج، يصل الرد إلى العميل">When the model fails, the shopper still gets a reply</h2><p data-ar="اختر محاولة لتغيير رمز حالتها. يتضاعف الانتظار بعد كل فشل.">Select an attempt to change its status code. The wait doubles after each failure.</p>
  <div id="ret"></div><div class="figs" id="retOut" aria-live="polite"></div>
- <div class="two" id="retJson"></div><p class="note">The JSON is sample data, because no model is connected. The reply text comes from the lab.</p></section>
+ <div class="two" id="retJson"></div><p class="note" data-ar="بيانات JSON تجريبية لأنه لا يوجد نموذج متصل، ونص الرد من المختبر.">The JSON is sample data, because no model is connected. The reply text comes from the lab.</p></section>
 
-<section id="sources" class="band"><h2>No answer goes out without a valid source</h2><p>Each citation has to pass five checks, and Arabic spellings are unified so they can match.</p>
- <div class="two"><div class="panel"><h3>Citation check</h3><div class="fields"><label>Answer to "How many days do I have to return my order?"<select id="ans"><option>Within 12 days. [P05.2]</option><option>Within 12 days of delivery. [P05.4]</option><option>Within 7 days. [P51.2]</option><option>Within 12 days.</option></select></label></div><div id="cite" aria-live="polite"></div></div>
- <div class="panel"><h3>Arabic text cleanup</h3><div class="fields"><label>Text to clean up<input id="nor" dir="auto" lang="ar" value="إسترجاع الطَّلَب 12345"></label></div><p id="norOut" dir="auto" lang="ar" aria-live="polite"></p><p>Removes vowel marks, unifies letter forms and converts digits.</p><div class="pairs" id="pairs" lang="ar"></div></div></div></section>
+<section id="sources" class="band"><h2 data-ar="لا يخرج جواب دون مرجع صحيح">No answer goes out without a valid source</h2><p data-ar="يمر كل مرجع بخمسة فحوصات، وتُوحَّد كتابة الكلمات العربية حتى تتطابق.">Each citation has to pass five checks, and Arabic spellings are unified so they can match.</p>
+ <div class="two"><div class="panel"><h3 data-ar="فحص المرجع">Citation check</h3><div class="fields"><label><span data-ar="الجواب عن سؤال: كم يومًا لدي لإرجاع طلبي؟">Answer to "How many days do I have to return my order?"</span><select id="ans"></select></label></div><div id="cite" aria-live="polite"></div></div>
+ <div class="panel"><h3 data-ar="تنظيف النص العربي">Arabic text cleanup</h3><div class="fields"><label><span data-ar="النص المراد تنظيفه">Text to clean up</span><input id="nor" dir="auto" lang="ar" value="إسترجاع الطَّلَب ١٢٣٤٥"></label></div><p id="norOut" dir="auto" lang="ar" aria-live="polite"></p><p data-ar="يحذف التشكيل، ويوحّد أشكال الحروف، ويحوّل ١٢٣ إلى 123.">Removes vowel marks, unifies letter forms and turns ١٢٣ into 123.</p><div class="pairs" id="pairs" lang="ar"></div></div></div></section>
 
-<section id="workflow" class="band deep"><div class="two" style="margin-top:0"><div><h2>A fixed workflow did the same job for far fewer tokens</h2><div class="big" style="margin-top:28px">4.55×</div><p>as many tokens in the tool loop, across the lab's 20 recorded cases. Both approaches got 14 tickets right.</p></div>
+<section id="workflow" class="band deep"><div class="two" style="margin-top:0"><div><h2 data-ar="سير العمل الثابت أنجز المهمة نفسها بتوكنز أقل بكثير">A fixed workflow did the same job for far fewer tokens</h2><div class="big" style="margin-top:28px">4.55×</div><p data-ar="استهلكت حلقة الأدوات 4.55 ضعف توكنز سير العمل الثابت، في 20 حالة مسجلة في المختبر. نجح كلاهما في 14 تذكرة.">as many tokens in the tool loop, across the lab's 20 recorded cases. Both approaches got 14 tickets right.</p></div>
  <div id="wf"></div></div></section>
 
-<section id="formats" class="band"><h2>One tool call, three API formats</h2><p>The same request in each API. Highlighted fields are the ones whose names or shape change.</p>
+<section id="formats" class="band"><h2 data-ar="استدعاء أداة واحد بثلاث صيغ API">One tool call, three API formats</h2><p data-ar="الطلب نفسه في كل واجهة. الحقول المظللة هي التي يتغير اسمها أو شكلها.">The same request in each API. Highlighted fields are the ones whose names or shape change.</p>
  <div class="apis" id="api"></div></section>
 </main>
-<footer><div><span>E-Commerce AI Assistant lab demo</span><span lang="ar" dir="rtl">عرض تجريبي لمساعد المتجر الذكي</span></div></footer>
+<footer><div><span data-ar="عرض تجريبي لمساعد المتجر الذكي">E-Commerce AI Assistant lab demo</span><span class="other" data-ar="E-Commerce AI Assistant lab demo">عرض تجريبي لمساعد المتجر الذكي</span></div></footer>
 <script>
 {
-const D={"qs": [{"question": "Can I return a damaged product?", "source": "P05.1", "lang": "en"}, {"question": "Can I return an incorrect item?", "source": "P05.1", "lang": "en"}, {"question": "How many days do I have to return an order?", "source": "P05.2", "lang": "en"}, {"question": "What is the return period?", "source": "P05.2", "lang": "en"}, {"question": "How will I receive my refund?", "source": "P05.3", "lang": "en"}, {"question": "Will the refund go to my original payment method?", "source": "P05.3", "lang": "en"}, {"question": "Do I need the original packaging?", "source": "P05.4", "lang": "en"}, {"question": "What condition is required for returns?", "source": "P05.4", "lang": "en"}, {"question": "How long does refund processing take?", "source": "P05.5", "lang": "en"}, {"question": "When will I receive my money?", "source": "P05.5", "lang": "en"}, {"question": "هل يمكنني إرجاع منتج تالف؟", "source": "P05.1", "lang": "ar"}, {"question": "كم مدة إرجاع الطلب؟", "source": "P05.2", "lang": "ar"}, {"question": "كيف يتم استرداد المبلغ؟", "source": "P05.3", "lang": "ar"}, {"question": "هل يجب إرجاع المنتج بتغليفه الأصلي؟", "source": "P05.4", "lang": "ar"}, {"question": "كم تستغرق معالجة استرداد المبلغ؟", "source": "P05.5", "lang": "ar"}], "sets": {"lab": {"chunks": [{"ref": "P05.4", "text": "Return Policy. Eligibility. Customers can return damaged or incorrect products."}, {"ref": "P05.5", "text": "Return Policy. Return Period. Returns must be requested within 14 days of delivery."}, {"ref": "P05.6", "text": "Return Policy. Refund Method. Refunds are returned to the original payment method."}], "vec": [[0.6296, 0.3485, 0.2992], [0.6, 0.4002, 0.4321], [0.4163, 0.7496, 0.3687], [0.4656, 0.6708, 0.5024], [0.3743, 0.4315, 0.5969], [0.3855, 0.3545, 0.7417], [0.214, 0.0829, 0.0464], [0.5884, 0.5538, 0.3922], [0.2318, 0.546, 0.3989], [0.1354, 0.4047, 0.2445], [0.0533, -0.0041, 0.0788], [0.1052, 0.0736, 0.0924], [0.087, 0.0558, 0.0957], [0.0672, 0.0189, 0.0594], [0.0693, 0.0711, 0.0781]], "score": {"en": {"BM25": {"Hit@1": 0.0, "Hit@5": 0.4, "MRR": 0.18}, "Vectors": {"Hit@1": 0.4, "Hit@5": 0.4, "MRR": 0.4}, "Hybrid": {"Hit@1": 0.3, "Hit@5": 0.4, "MRR": 0.35}}, "ar": {"BM25": {"Hit@1": 0.2, "Hit@5": 0.4, "MRR": 0.3}, "Vectors": {"Hit@1": 0.2, "Hit@5": 0.4, "MRR": 0.3}, "Hybrid": {"Hit@1": 0.2, "Hit@5": 0.4, "MRR": 0.27}}}}, "five": {"chunks": [{"ref": "P05.1", "text": "Customers can return damaged or incorrect products."}, {"ref": "P05.2", "text": "Returns must be requested within 12 days of delivery."}, {"ref": "P05.3", "text": "Refunds are returned to the original payment method."}, {"ref": "P05.4", "text": "Products must be returned with their original packaging."}, {"ref": "P05.5", "text": "Refunds are processed within 7 business days."}], "vec": [[0.7153, 0.3164, 0.323, 0.6247, 0.2278], [0.6134, 0.3413, 0.4298, 0.5132, 0.2566], [0.3372, 0.7429, 0.3846, 0.3825, 0.552], [0.3128, 0.5871, 0.5095, 0.3084, 0.4502], [0.3383, 0.4218, 0.6563, 0.3219, 0.5879], [0.3706, 0.2958, 0.8544, 0.3458, 0.5627], [0.2133, 0.1191, 0.0931, 0.587, 0.0171], [0.4085, 0.5502, 0.3645, 0.3459, 0.2137], [0.2133, 0.5108, 0.5259, 0.1927, 0.854], [0.069, 0.4836, 0.339, 0.0462, 0.4494], [0.0203, -0.0127, 0.0775, 0.0536, -0.0118], [0.0827, 0.0542, 0.0769, 0.084, -0.0222], [0.0601, 0.0294, 0.0751, 0.0619, -0.0051], [0.0648, 0.0127, 0.0747, 0.0765, -0.0139], [0.0211, 0.0524, 0.0604, 0.0396, -0.0102]], "score": {"en": {"BM25": {"Hit@1": 0.3, "Hit@5": 1.0, "MRR": 0.51}, "Vectors": {"Hit@1": 0.8, "Hit@5": 1.0, "MRR": 0.88}, "Hybrid": {"Hit@1": 0.7, "Hit@5": 1.0, "MRR": 0.78}}, "ar": {"BM25": {"Hit@1": 0.2, "Hit@5": 1.0, "MRR": 0.46}, "Vectors": {"Hit@1": 0.4, "Hit@5": 1.0, "MRR": 0.56}, "Hybrid": {"Hit@1": 0.2, "Hit@5": 1.0, "MRR": 0.51}}}}}, "tok": {"How many days do I have to return an order?": 11, "Where is my order ORD12345?": 11, "where is my order 22011": 10, "I received the wrong item and want a refund.": 10, "Do I need the original packaging?": 7, "كم مدة إرجاع الطلب؟": 9, "Can I return a damaged product?": 7, "Can I return an incorrect item?": 7, "What is the return period?": 6, "How will I receive my refund?": 7, "Will the refund go to my original payment method?": 10, "What condition is required for returns?": 7, "How long does refund processing take?": 7, "When will I receive my money?": 7, "هل يمكنني إرجاع منتج تالف؟": 11, "كيف يتم استرداد المبلغ؟": 8, "هل يجب إرجاع المنتج بتغليفه الأصلي؟": 15, "كم تستغرق معالجة استرداد المبلغ؟": 13, "هل المنتج متوفر باللون الأسود؟": 10, "Is the product available in black?": 7, "Hal al montaj motwaffer bel lon al aswad?": 14, "هل المنتج متوفر باللون black؟": 9, "I received the wrong item.": 6}};
+const D={"qs": [{"question": "Can I return a damaged product?", "source": "P05.1", "lang": "en"}, {"question": "Can I return an incorrect item?", "source": "P05.1", "lang": "en"}, {"question": "How many days do I have to return an order?", "source": "P05.2", "lang": "en"}, {"question": "What is the return period?", "source": "P05.2", "lang": "en"}, {"question": "How will I receive my refund?", "source": "P05.3", "lang": "en"}, {"question": "Will the refund go to my original payment method?", "source": "P05.3", "lang": "en"}, {"question": "Do I need the original packaging?", "source": "P05.4", "lang": "en"}, {"question": "What condition is required for returns?", "source": "P05.4", "lang": "en"}, {"question": "How long does refund processing take?", "source": "P05.5", "lang": "en"}, {"question": "When will I receive my money?", "source": "P05.5", "lang": "en"}, {"question": "هل يمكنني إرجاع منتج تالف؟", "source": "P05.1", "lang": "ar"}, {"question": "كم مدة إرجاع الطلب؟", "source": "P05.2", "lang": "ar"}, {"question": "كيف يتم استرداد المبلغ؟", "source": "P05.3", "lang": "ar"}, {"question": "هل يجب إرجاع المنتج بتغليفه الأصلي؟", "source": "P05.4", "lang": "ar"}, {"question": "كم تستغرق معالجة استرداد المبلغ؟", "source": "P05.5", "lang": "ar"}], "docs": {"P05.1": "Customers can return damaged or incorrect products.", "P05.2": "Returns must be requested within 12 days of delivery.", "P05.3": "Refunds are returned to the original payment method.", "P05.4": "Products must be returned with their original packaging.", "P05.5": "Refunds are processed within 7 business days."}, "mean": 128, "sets": {"five": {"chunks": [{"ref": "P05.1", "lang": "en", "text": "Return Policy. Eligibility. Customers can return damaged or incorrect products."}, {"ref": "P05.2", "lang": "en", "text": "Return Policy. Return Period. Returns must be requested within 12 days of delivery."}, {"ref": "P05.3", "lang": "en", "text": "Return Policy. Refund Method. Refunds are returned to the original payment method."}, {"ref": "P05.4", "lang": "en", "text": "Return Policy. Packaging. Products must be returned with their original packaging."}, {"ref": "P05.5", "lang": "en", "text": "Return Policy. Refund Processing. Refunds are processed within 7 business days."}, {"ref": "P05.1", "lang": "ar", "text": "سياسة الإرجاع. الأهلية. يمكن للعملاء إرجاع المنتجات التالفة أو الخاطئة."}, {"ref": "P05.2", "lang": "ar", "text": "سياسة الإرجاع. مدة الإرجاع. يجب طلب الإرجاع خلال 12 يومًا من التوصيل."}, {"ref": "P05.3", "lang": "ar", "text": "سياسة الإرجاع. طريقة الاسترداد. يُعاد المبلغ إلى طريقة الدفع الأصلية."}, {"ref": "P05.4", "lang": "ar", "text": "سياسة الإرجاع. التغليف. يجب إرجاع المنتجات بتغليفها الأصلي."}, {"ref": "P05.5", "lang": "ar", "text": "سياسة الإرجاع. معالجة الاسترداد. تتم معالجة استرداد المبلغ خلال 7 أيام عمل."}], "vec": [[0.6296, 0.3482, 0.2992, 0.5665, 0.2569], [0.6, 0.3975, 0.4321, 0.5476, 0.3177], [0.4163, 0.7515, 0.3687, 0.4096, 0.5568], [0.4656, 0.669, 0.5024, 0.3743, 0.4878], [0.3743, 0.435, 0.5969, 0.3452, 0.5534], [0.3855, 0.3565, 0.7417, 0.3354, 0.5191], [0.214, 0.0877, 0.0464, 0.4959, 0.013], [0.5884, 0.5543, 0.3922, 0.4357, 0.2962], [0.2318, 0.5307, 0.3989, 0.2031, 0.8322], [0.1354, 0.4022, 0.2445, 0.0401, 0.361]], "score": {"en": {"BM25": {"Hit@1": 0.5}, "Vectors": {"Hit@1": 0.8}, "Hybrid": {"Hit@1": 0.8}}, "ar": {"BM25": {"Hit@1": 0.6}, "Vectors": {"Hit@1": 0.2}, "Hybrid": {"Hit@1": 0.6}}}, "colab": {"هل يمكنني إرجاع منتج تالف؟": "P05.4", "كم مدة إرجاع الطلب؟": "P05.2", "كيف يتم استرداد المبلغ؟": "P05.5", "هل يجب إرجاع المنتج بتغليفه الأصلي؟": "P05.4", "كم تستغرق معالجة استرداد المبلغ؟": "P05.5"}}}, "tok": {"I received the wrong item.": 6, "where is my order 22011": 10, "How many days do I have to return an order?": 11, "Where is my order ORD12345?": 11, "I received the wrong item and want a refund.": 10, "Do I need the original packaging?": 7, "كم مدة إرجاع الطلب؟": 9, "Can I return a damaged product?": 7, "Can I return an incorrect item?": 7, "What is the return period?": 6, "How will I receive my refund?": 7, "Will the refund go to my original payment method?": 10, "What condition is required for returns?": 7, "How long does refund processing take?": 7, "When will I receive my money?": 7, "هل يمكنني إرجاع منتج تالف؟": 11, "كيف يتم استرداد المبلغ؟": 8, "هل يجب إرجاع المنتج بتغليفه الأصلي؟": 15, "كم تستغرق معالجة استرداد المبلغ؟": 13, "هل المنتج متوفر باللون الأسود؟": 10, "Is the product available in black?": 7, "Hal al montaj motwaffer bel lon al aswad?": 14, "هل المنتج متوفر باللون black؟": 9}, "docsAr": {"P05.1": "يمكن للعملاء إرجاع المنتجات التالفة أو الخاطئة.", "P05.2": "يجب طلب الإرجاع خلال 12 يومًا من التوصيل.", "P05.3": "يُعاد المبلغ إلى طريقة الدفع الأصلية.", "P05.4": "يجب إرجاع المنتجات بتغليفها الأصلي.", "P05.5": "تتم معالجة استرداد المبلغ خلال 7 أيام عمل."}};
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const yn=(v,a='Pass',b='Fail')=>`<span class="${v?'yes':'no'}">${v?a:b}</span>`;
-const ic=ok=>`<span class="ic${ok?'':' x'}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${ok?'M3 8.5l3.2 3.2L13 4.8':'M4 4l8 8M12 4l-8 8'}"/></svg></span>`;
-const isAr=t=>/^[^A-Za-z]*\p{Script=Arabic}/u.test(t),txt=t=>isAr(t)?`<span lang="ar" dir="rtl">${esc(t)}</span>`:esc(t);
+let AR=true;const L=(en,ar)=>AR?ar:en;
+const yn=(v,a,b)=>`<span class="${v?'yes':'no'}">${v?a:b}</span>`;
+const ic=ok=>`<span class="ic${ok===null?' n':ok?'':' x'}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${ok===null?'M4 8h8':ok?'M3 8.5l3.2 3.2L13 4.8':'M4 4l8 8M12 4l-8 8'}"/></svg></span>`;
+const isAr=t=>/^[^A-Za-z]*\p{Script=Arabic}/u.test(t),txt=t=>isAr(t)?`<span lang="ar" dir="rtl">${esc(t)}</span>`:`<span lang="en" dir="ltr">${esc(t)}</span>`;
+const en=t=>`<bdi lang="en" dir="ltr">${esc(t)}</bdi>`;
 const row=(l,v,p,hot,sub='')=>`<div class="row ${hot?'hot':''}"><div><span>${l}</span><b>${v}</b></div>${sub?`<small>${txt(sub)}</small>`:''}<i><u style="width:${p}%"></u></i></div>`;
 const list=a=>`<ul class="list">${a.map(([o,h])=>`<li>${ic(o)}<span>${h}</span></li>`).join('')}</ul>`,end=(o,t)=>`<p class="end ${o?'':'x'}">${ic(o)}${t}</p>`;
 const fill=e=>e.style.setProperty('--f',(e.value-e.min)/(e.max-e.min)*100+'%');
@@ -180,7 +183,7 @@ function bm25(q,ch){const d=ch.map(c=>words(c.text)),N=d.length,avg=d.reduce((a,
  const eps=.25*sum/Object.keys(df).length;for(const w in idf)if(idf[w]<0)idf[w]=eps;
  return d.map(x=>words(q).reduce((s,w)=>{const f=x.filter(y=>y===w).length;return s+(idf[w]||0)*f*2.5/(f+1.5*(.25+.75*x.length/avg))},0))}
 const order=s=>s.map((_,i)=>i).sort((a,b)=>s[b]-s[a]);
-function search(q,set){const S=D.sets[set],i=D.qs.findIndex(x=>x.question===q),b=bm25(q,S.chunks),v=i<0?null:S.vec[i];
+function search(q,set){const S=D.sets[set],i=D.qs.findIndex(x=>x.question===q),b=bm25(q,S.chunks),v=S.vec[i]||null;
  let h=b;if(v){h=S.chunks.map(()=>0);for(const o of[order(b),order(v)])o.forEach((c,r)=>h[c]+=1/(61+r))}
  return{b,v,h,S}}
 function cite(answer,docs,given,active,expected){const m=answer.match(/\[(.*?)\]/),ref=m?m[1]:'';
@@ -192,102 +195,135 @@ function runTool(id,t){if(!/^ORD[0-9]{5}$/.test(id))return{status:'Invalid Argum
  if(o[2]>t)return{status:'Timeout',message:'Service did not respond in time'};
  return{status:'Success',order_status:o[0],reason:o[1]}}
 // Chat. Routing between the lab's steps uses simple word rules written for this demo.
-const stop=new Set('what when where which will have does with this that your from much many long can the and how for are you'.split(' '));
-const five=D.sets.five.chunks,docs=Object.fromEntries(five.map(c=>[c.ref,c.text]));
+const stop=new Set('policy what when where which will have does with this that your from much many long can the and how for are you'.split(' '));
+const docs=D.docs;
 // Greetings get a welcome. The first unclear message gets a follow-up question, the second in a row goes to a person.
 const plain=t=>t.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 const hello=/^(?:(?:hi+|he+y+|hello+|hiya|good (?:morning|afternoon|evening)|salam|there|(?:ال)?سلام عليكم|ورحمه الله|وبركاته|سلام|مرحبا|مرحبتين|اهلا|اهلين|يا هلا|هلا|والله|وسهلا|هاي|صباح الخير|مساء الخير)(?:[\s!.,،؟?\u{1F44B}]+|$))+$/iu;
+// The Arabic lines are the lab's own Arabic sections. The word rules that pick a section were written for this demo, because everyday wording often misses in the lab's keyword search.
+const docsAr=D.docsAr;
+function sectionAr(p){
+ const back=/ارجاع|استرجاع|ترجيع|ا?رجع|رجوع/.test(p),money=/استرداد|فلوس|دراهم/.test(p)||back&&/مبلغ|المال/.test(p),time=/(^|\s)كم(\s|$)|متى|متي|مده|خلال|يوم|ايام|فتره|مهله|تاخذ|تستغرق/.test(p);
+ if(/سعر|رسوم|تكلف|بكم/.test(p))return'';
+ if(/تغليف|بتغليف|مغلف|كرتون|علبه|علبته|الباكيت/.test(p)&&(back||/يجب|لازم|احتاج|ضروري/.test(p)))return'P05.4';
+ if(money)return time?'P05.5':'P05.3';
+ if(/طريقه الدفع/.test(p)&&back)return'P05.3';
+ if(back)return time?'P05.2':'P05.1';
+ if(/سياسه|سياستكم/.test(p)&&/(ال)?(ارجاع|استبدال)/.test(p))return'P05.1';
+ return''}
+const ticket=m=>/(received|arrived|got)\b.*(wrong|damag|broken)|(wrong|damaged|broken) (item|product).*(received|arrived)|^wrong item/i.test(m)||/(وصلني|وصلتني|استلمت|وصل|جاني|جتني).*(غلط|خاطي|خاطئ|خطا|تالف|مكسور|خربان)/.test(plain(m));
+const thanks=/^(thanks|thank you|thx|شكرا|مشكور|يعطيك العافيه|تسلم)([\s!.,،]|$)/i,track=p=>!/ارجع|ارجاع|استرجاع/.test(p)&&/(وين|اين|متى|متي|ابغى|ابغي|ابي|اتابع|تتبع|تابع).*(طلبي|طلبيتي|شحنتي|الشحنه)|^تتبع|تاخر طلبي|طلبي (تاخر|متاخر)/.test(p)||/(where('s| is)|track|when will).*\bmy (order|package)\b/i.test(p);
 let misses=0;
-function answer(m){const T=[],n=D.tok[m],p=plain(m).trim(),ar=/\p{Script=Arabic}/u.test(m);
- if(hello.test(p)){misses=0;T.push(['Read the message','A greeting, not a question'],['Search the policy','Skipped, there is nothing to look up'],['Welcome the shopper','Say what the assistant can help with']);
-  return[T,ar?`${/سلام عليكم/.test(p)?'وعليكم السلام، أهلًا بك!':'أهلًا بك!'} أقدر أتابع طلبك برقمه، أو أسجّل بلاغًا عن منتج خاطئ أو تالف، أو أوصل سؤالك عن الإرجاع لموظف. كيف أقدر أساعدك؟`:'Hello, and welcome! I can track an order by its number, answer questions about returns and refunds, or report a wrong or damaged item. How can I help?']}
- if(n)T.push(['Count tokens',`${n} in the message, ${n+120} with the system prompt and tools`]);
+// Each step is a function, so the panel can be shown again in the other language.
+function answer(m){const T=[],add=(a,b)=>T.push(()=>[L(...a),L(...b)]),n=D.tok[m],p=plain(m).trim(),ar=/\p{Script=Arabic}/u.test(m)||AR&&/^(ORD)?\s*\d+$/i.test(p),done=(a,b)=>[T,ar?a:b];
+ if(hello.test(p)||thanks.test(p)){misses=0;const ty=!hello.test(p);
+  add(['Read the message','قراءة الرسالة'],ty?['A thank you, not a question','شكر، وليست سؤالًا']:['A greeting, not a question','تحية، وليست سؤالًا']);add(['Search the policy','البحث في السياسة'],['Skipped, there is nothing to look up','لم يُنفَّذ، لا يوجد ما يُبحث عنه']);add(ty?['Reply politely','الرد بلطف']:['Welcome the shopper','الترحيب بالعميل'],['Say what the assistant can help with','توضيح ما يقدر المساعد يخدمك فيه']);
+  if(ty)return done('العفو! إذا احتجت شيئًا آخر عن طلبك أو الإرجاع، أنا هنا.',"You're welcome! If you need anything else about an order or a return, I'm here.");
+  return done(`${/سلام عليكم/.test(p)?'وعليكم السلام، أهلًا بك!':'أهلًا بك!'} أقدر أتابع طلبك برقمه، أو أجاوب عن الإرجاع واسترداد المبلغ، أو أسجّل بلاغًا عن منتج خاطئ أو تالف. كيف أقدر أساعدك؟`,'Hello, and welcome! I can track an order by its number, answer questions about returns and refunds, or report a wrong or damaged item. How can I help?')}
+ if(n)add(['Count tokens','حساب التوكنز'],[`${n} in the message, ${n+121} with the system prompt and tools`,`${n} في الرسالة، و${n+121} مع تعليمات النظام والأدوات`]);
  const id=p.match(/\b(?:ORD)?\d{4,}\b/i);
- if(id){misses=0;const t=+$('tmo').value,r=runTool(id[0],t);
-  T.push(['Choose a tool','track_order'],['Check the order ID',`${esc(id[0])}: ${yn(r.status!=='Invalid Arguments','matches ORD + 5 digits','must be ORD + 5 digits')}`]);
-  if(r.status!=='Invalid Arguments')T.push(['Call the order service',`${yn(r.status==='Success',r.status,r.status)}. ${orders[id[0]]?`Takes ${orders[id[0]][2]} s, limit is ${t.toFixed(2)} s`:esc(r.message)}`]);
-  if(ar)return[T,{Success:`طلبك ${id[0]} ${{Shipped:'تم شحنه',Delayed:'متأخر بسبب كثرة الطلبات',Delivered:'تم توصيله'}[r.order_status]}.`,Timeout:'خدمة الطلبات تأخرت في الرد. حاول مرة ثانية بعد قليل.','Tool Error':`ما وجدت الطلب ${id[0]}. تأكد من الرقم.`,'Invalid Arguments':'اكتب رقم الطلب بهذا الشكل: ORD وبعدها خمسة أرقام، مثل ORD12345.'}[r.status]];
-  return[T,{Success:`Order ${id[0]} is ${(r.order_status||'').toLowerCase()}. Reason: ${(r.reason||'').toLowerCase()}.`,Timeout:'The order service is taking too long. Please try again in a moment.','Tool Error':`I can't find order ${id[0]}. Please check the number.`,'Invalid Arguments':'Please send the order number as ORD followed by five digits, such as ORD12345.'}[r.status]]}
- if(/(received|arrived|got)\b.*(wrong|damag|broken)|(wrong|damaged|broken) (item|product).*(received|arrived)|^wrong item/i.test(m)||/(وصلني|استلمت|وصل).*(غلط|خاطي|خاطئ|خطا|تالف|مكسور)/.test(p)){misses=0;const c=/wrong|غلط|خاطي|خاطئ|خطا/i.test(p)?'wrong_item':'damaged_item',f=/refund|استرداد|استرجاع|فلوس/i.test(p);
-  T.push(['Fill in the ticket',`complaint_type: ${c}<br>refund_requested: ${f}`],['Check the schema',yn(types.includes(c),'Valid')],['Send to the store','Ticket ready']);
-  if(ar)return[T,`نعتذر عن ذلك. جهّزت للمتجر بلاغًا عن ${c==='wrong_item'?'منتج خاطئ':'منتج تالف'}${f?' مع طلب استرداد المبلغ':''}.`];
-  return[T,`I'm sorry about that. I've prepared a ${c.replace('_',' ')} ticket${f?' with a refund request':''} for the store.`]}
- const r=search(m,'five'),i=order(r.h)[0],c=r.S.chunks[i],hit=r.v?Math.max(...r.v)>.3:words(m).some(w=>w.length>3&&!stop.has(w)&&words(c.text).includes(w));
- T.push(['Search the policy',r.v?`Keyword and vector results combined. Best similarity ${Math.max(...r.v).toFixed(2)}`:'Keyword search only, because this question has no stored vector']);
- if(!hit){T.push(['Check the match',yn(0,'','Too weak to answer from')]);
-  // The lab's own test questions are clear, so a weak match on one of them goes straight to a person.
-  if(!r.v&&!misses){misses=1;T.push(['Ask to clarify','First unclear message. If the next one is unclear too, a person takes over']);
-   return[T,ar?'ما فهمت طلبك تمامًا، ممكن توضحه أكثر؟ مثلًا: اكتب رقم الطلب مثل ORD12345، أو صف مشكلة المنتج.':"I'm not sure I understood. Could you tell me a bit more? For example, send an order number such as ORD12345, ask about returns, or describe a problem with an item."]}
-  T.push(['Hand over',(misses?'Still unclear after one follow-up. ':'')+'Added to the human queue']);const again=misses;misses=0;
-  return[T,ar?(again?'شكرًا لتوضيحك. ':'')+'سأحوّل سؤالك إلى أحد موظفي المتجر.':again?"Thanks for trying again. I still can't answer that, so I'm passing you to a person.":"I couldn't find that in the store policy, so I'm passing you to a person."]}
- misses=0;
- const a=`${c.text} [${c.ref}]`,k=cite(a,docs,Object.keys(docs),Object.keys(docs),c.text);
- T.push(['Best section',`${c.ref}: ${esc(c.text)}`],['Check the citation',yn(Object.values(k).every(Boolean),'Accepted','Rejected')]);return[T,a]}
+ if(id){misses=0;const t=+$('tmo').value,r=runTool(id[0],t),took=orders[id[0]]?.[2],good=r.status!=='Invalid Arguments',st={Success:'نجح',Timeout:'انتهت المهلة','Tool Error':'خطأ في الأداة'}[r.status];
+  add(['Choose a tool','اختيار الأداة'],['track_order',en('track_order')]);
+  T.push(()=>[L('Check the order ID','فحص رقم الطلب'),`${en(id[0])}: ${yn(good,L('matches ORD + 5 digits','يطابق ORD وخمسة أرقام'),L('must be ORD + 5 digits','يجب أن يكون ORD وخمسة أرقام'))}`]);
+  if(good)T.push(()=>[L('Call the order service','استدعاء خدمة الطلبات'),`${yn(r.status==='Success',L(r.status,st),L(r.status,st))}. ${took?L(`Takes ${took} s, limit is ${t.toFixed(2)} s`,`تحتاج ${took} ثانية والمهلة ${t.toFixed(2)} ثانية`):L('Unknown order','الطلب غير موجود')}`]);
+  return done({Success:`طلبك ${id[0]} ${{Shipped:'تم شحنه وهو في موعده',Delayed:'متأخر بسبب كثرة الطلبات',Delivered:'تم توصيله'}[r.order_status]}.`,Timeout:'خدمة الطلبات تأخرت في الرد. حاول مرة ثانية بعد قليل.','Tool Error':`ما وجدت الطلب ${id[0]}. تأكد من الرقم.`,'Invalid Arguments':'اكتب رقم الطلب بهذا الشكل: ORD وبعدها خمسة أرقام، مثل ORD12345.'}[r.status],
+   {Success:`Order ${id[0]} is ${(r.order_status||'').toLowerCase()}. Reason: ${(r.reason||'').toLowerCase()}.`,Timeout:'The order service is taking too long. Please try again in a moment.','Tool Error':`I can't find order ${id[0]}. Please check the number.`,'Invalid Arguments':'Please send the order number as ORD followed by five digits, such as ORD12345.'}[r.status])}
+ if(ticket(m)){misses=0;const c=/wrong|غلط|خاطي|خاطئ|خطا/i.test(p)?'wrong_item':'damaged_item',f=/refund|استرداد|استرجاع|فلوس/i.test(p);
+  T.push(()=>[L('Fill in the ticket','تعبئة البلاغ'),`${en('complaint_type: '+c)}<br>${en('refund_requested: '+f)}`],()=>[L('Check the schema','فحص البنية'),yn(types.includes(c),L('Valid','صحيحة'))]);add(['Send to the store','إرسال إلى المتجر'],['Ticket ready','البلاغ جاهز']);
+  return done(`نعتذر عن ذلك. جهّزت للمتجر بلاغًا عن ${c==='wrong_item'?'منتج خاطئ':'منتج تالف'}${f?' مع طلب استرداد المبلغ':''}.`,`I'm sorry about that. I've prepared a ${c.replace('_',' ')} ticket${f?' with a refund request':''} for the store.`)}
+ if(track(p)){misses=0;add(['Choose a tool','اختيار الأداة'],['track_order',en('track_order')]);T.push(()=>[L('Check the order ID','فحص رقم الطلب'),yn(0,'',L('No order number yet','لا يوجد رقم طلب بعد'))]);add(['Ask for the number','طلب الرقم'],['The tool runs once the number arrives','تعمل الأداة عند وصول الرقم']);
+  return done('أكيد، أرسل لي رقم الطلب مثل ORD12345 وأتابعه لك.','Sure. Send me the order number, such as ORD12345, and I will check it.')}
+ const cited=(ref,D2)=>{const line=D2[ref],a=`${line} [${ref}]`,ok=Object.values(cite(a,D2,Object.keys(D2),Object.keys(D2),line)).every(Boolean);misses=0;
+  T.push(()=>[L('Best section','أنسب قسم'),`${en(ref)}: ${txt(line)}`],()=>[L('Check the citation','فحص المرجع'),yn(ok,L('Accepted','مقبول'),L('Rejected','مرفوض'))]);return a};
+ let hit,best;
+ if(ar){best=sectionAr(p);hit=!!best;add(['Search the policy','البحث في السياسة'],["Arabic word rules added for this demo, not the lab's search",'قواعد كلمات عربية أضيفت لهذا العرض، وليست بحث المختبر'])}
+ else{const r=search(m,'five'),c=r.S.chunks[order(r.h)[0]];best=c.ref;hit=r.v?Math.max(...r.v)>.3:words(m).some(w=>w.length>3&&!stop.has(w)&&words(c.text).includes(w));
+  const top=r.v&&Math.max(...r.v).toFixed(2);add(['Search the policy','البحث في السياسة'],r.v?[`Keyword and vector results combined. Best similarity ${top}`,`نتائج الكلمات والمتجهات معًا. أعلى تشابه ${top}`]:['Keyword search only, because this question has no stored vector','بحث بالكلمات فقط، لأن السؤال ليس له متجه محفوظ'])}
+ if(hit)return[T,cited(best,ar?docsAr:docs)];
+ const again=misses;misses=again?0:1;
+ T.push(()=>[L('Check the match','فحص التطابق'),yn(0,'',L('Too weak to answer from','أضعف من أن يُبنى عليه جواب'))]);
+ if(!again){add(['Ask to clarify','طلب التوضيح'],['First unclear message. If the next one is unclear too, a person takes over','أول رسالة غير واضحة. إذا لم تتضح التالية يستلمها موظف']);
+  return done('ما فهمت طلبك تمامًا، ممكن توضحه أكثر؟ مثلًا: اكتب رقم الطلب مثل ORD12345، أو اسأل عن الإرجاع، أو صف مشكلة المنتج.',"I'm not sure I understood. Could you tell me a bit more? For example, send an order number such as ORD12345, ask about returns, or describe a problem with an item.")}
+ add(['Hand over','التحويل إلى موظف'],['Still unclear after one follow-up. Added to the human queue','ما زالت غير واضحة بعد طلب التوضيح. أضيفت إلى قائمة الموظفين']);
+ return done('شكرًا لتوضيحك. سأحوّل سؤالك إلى أحد موظفي المتجر.',"Thanks for trying again. I still can't answer that, so I'm passing you to a person.")}
 const put=(e,t)=>{e.replaceChildren(...t.split(/(\[P\d\d\.\d\])/).filter(Boolean).map(x=>{if(!/^\[P\d/.test(x))return x;const r=document.createElement('span');r.className='ref';r.textContent=x.slice(1,-1);return r}))};
 const bubble=(t,c)=>{const e=document.createElement('div');e.className='msg '+c;e.dir='auto';if(isAr(t))e.lang='ar';put(e,t);$('log').append(e);$('log').scrollTop=1e6;return e};
-let run=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-async function send(m,now){const me=++run,[T,a]=answer(m);bubble(m,'me');$('trace').innerHTML=T.map(([h,b],i)=>`<li style="animation-delay:${now?0:i*90}ms">${ic(!b.includes('class="no"'))}<b>${h}</b><span>${b}</span></li>`).join('');
+let run=0,steps=[],touched=false;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const trace=now=>$('trace').innerHTML=steps.map((f,i)=>{const[h,b]=f();return`<li style="animation-delay:${now?0:i*90}ms">${ic(!b.includes('class="no"'))}<b>${h}</b><span>${b}</span></li>`}).join('');
+async function send(m,now){const me=++run,[T,a]=answer(m);steps=T;bubble(m,'me');trace(now);
  const e=bubble(now||calm?a:'…','it');if(now||calm)return;const w=a.split(' ');
  for(let i=0;i<w.length;i++){await new Promise(r=>setTimeout(r,me===run?(i?120:200):0));if(isAr(a))e.lang='ar';put(e,w.slice(0,i+1).join(' '));$('log').scrollTop=1e6}}
-const types="wrong_item return no_charge material accessibility staff cleanliness other technical_ssue size color damaged_item delivery".split(' ');
-const chips=["Where is my order ORD12345?","where is my order 22011","كم مدة إرجاع الطلب؟","I received the wrong item."];
-$('chips').innerHTML=chips.map(c=>`<button type="button"${isAr(c)?' lang="ar" dir="rtl"':''}>${esc(c)}</button>`).join('');
-$('chips').onclick=e=>e.target.closest('button')&&send(e.target.closest('button').textContent);
-$('form').onsubmit=e=>{e.preventDefault();const v=$('say').value.trim();if(v){send(v);$('say').value=''}};
-const tmo=()=>{fill($('tmo'));$('tmoV').textContent=(+$('tmo').value).toFixed(2)+' s'};$('tmo').oninput=tmo;tmo();
-if(innerWidth>480)send("I received the wrong item and want a refund.",true);send("How many days do I have to return an order?",true);
+const types="wrong_item return no_charge material accessibility staff cleanliness other technical_issue size color damaged_item delivery".split(' ');
+const chips={en:["Where is my order ORD12345?","where is my order 22011","I received the wrong item.","Do I need the original packaging?","كم مدة إرجاع الطلب؟"],ar:["وين طلبي ORD12345؟","كم مدة إرجاع الطلب؟","متى ترجع لي فلوسي؟","هل يجب إرجاع المنتج بتغليفه الأصلي؟","وصلني منتج تالف","Where is my order ORD12345?"]};
+const first={en:["I received the wrong item and want a refund.","How many days do I have to return an order?"],ar:["وصلني منتج غلط وأبغى استرداد المبلغ","كم مدة إرجاع الطلب؟"]};
+function chat(){$('chips').innerHTML=chips[L('en','ar')].map(c=>`<button type="button" lang="${isAr(c)?'ar" dir="rtl':'en" dir="ltr'}">${esc(c)}</button>`).join('');
+ if(touched)trace(true);else if(innerWidth>480){$('log').replaceChildren();first[L('en','ar')].forEach(m=>send(m,true));misses=0}else{$('log').replaceChildren();steps=[];const m=first[L('en','ar')][1];send(m,true)}}
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){touched=true;send(b.textContent)}};
+$('form').onsubmit=e=>{e.preventDefault();const v=$('say').value.trim();if(v){touched=true;send(v);$('say').value=''}};
+const tmo=()=>{fill($('tmo'));$('tmoV').textContent=(+$('tmo').value).toFixed(2)+L(' s',' ث')};$('tmo').oninput=tmo;
 // Tokens and cost
-const L=[['Arabic','هل المنتج متوفر باللون الأسود؟'],['English','Is the product available in black?'],['Arabizi','Hal al montaj motwaffer bel lon al aswad?'],['Mixed','هل المنتج متوفر باللون black؟']];
-$('langs').innerHTML=L.map(([l,t])=>row(`<b>${l}</b>`,D.tok[t]+' tokens',D.tok[t]/14*100,l==='Arabic',t)).join('');
+const samples=[['Arabic','العربية','هل المنتج متوفر باللون الأسود؟'],['English','الإنجليزية','Is the product available in black?'],['Arabizi','العربيزي','Hal al montaj motwaffer bel lon al aswad?'],['Mixed','مختلط','هل المنتج متوفر باللون black؟']];
+const langs=()=>$('langs').innerHTML=samples.map(([l,la,t])=>row(`<b>${L(l,la)}</b>`,D.tok[t]+L(' tokens',' توكن'),D.tok[t]/14*100,l==='Arabic',t)).join('');
 const money=x=>'$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-function cost(){const s=+$('st').value,m=+$('ms').value,o=+$('ou').value,d=s*m,c=(a,b)=>d*(126*a+o*b)/1e6*30;
+function cost(){const s=+$('st').value,m=+$('ms').value,o=+$('ou').value,d=s*m,c=(a,b)=>d*(D.mean*a+o*b)/1e6*30;
  ['st','ms','ou'].forEach(i=>fill($(i)));$('stV').textContent=s.toLocaleString('en-US');$('msV').textContent=m.toLocaleString('en-US');$('ouV').textContent=o;
- $('cost').innerHTML=[[money(c(.1,.4)),'per month, small model'],[money(c(3,15)),'per month, large model'],[(.2+o/40).toFixed(1)+' s','to finish a reply'],[(d*.15/3600).toFixed(2),'requests per second at peak']].map(([a,b])=>`<div><strong>${a}</strong><span>${b}</span></div>`).join('')}
-['st','ms','ou'].forEach(i=>$(i).oninput=cost);cost();
+ $('cost').innerHTML=[[money(c(.1,.4)),L('per month, small model','شهريًا، النموذج الصغير')],[money(c(3,15)),L('per month, large model','شهريًا، النموذج الكبير')],[(.2+o/55).toFixed(2)+L(' s',' ث'),L('to finish a reply','لإكمال الرد')],[(d*.2/3600).toFixed(2),L('requests per second at peak','طلب في الثانية وقت الذروة')]].map(([a,b])=>`<div><strong>${a}</strong><span>${b}</span></div>`).join('')}
+['st','ms','ou'].forEach(i=>$(i).oninput=cost);
 // Search
-$('q').innerHTML=D.qs.map(q=>`<option>${esc(q.question)}</option>`).join('');let set='five';
-function ranks(){const q=D.qs.find(x=>x.question===$('q').value),r=search(q.question,set),S=r.S;
- ['lab','five'].forEach(k=>$('set'+k).setAttribute('aria-pressed',k===set));
+$('q').innerHTML=D.qs.map(q=>`<option>${esc(q.question)}</option>`).join('');
+function ranks(){const q=D.qs.find(x=>x.question===$('q').value),r=search(q.question,'five'),S=r.S;
  $('q').dir=isAr(q.question)?'rtl':'ltr';
- $('ranks').innerHTML=`<p>Expected section: <b>${q.source}</b></p>`+list([['Keywords',r.b],['Vectors',r.v],['Combined',r.h]].map(([n,s])=>{const none=Math.max(...s)<=0,c=S.chunks[order(s)[0]],ok=!none&&c.ref===q.source;return[ok,`<b>${n}</b><br>${none?'<span class="no">No matching words</span>':`${yn(ok,c.ref,c.ref)} ${esc(c.text)}`}`]}));
- $('score').innerHTML=[['en','English, 10 questions'],['ar','Arabic, 5 questions']].map(([l,t])=>`<div class="grp">${t}</div><div>`+[['BM25','Keywords'],['Vectors','Vectors'],['Hybrid','Combined']].map(([k,n])=>{const v=Math.round(S.score[l][k]['Hit@1']*100);return row(n,v+'%',v,k==='Vectors')}).join('')+'</div>').join('');
- $('why').textContent=(set==='lab'?'The lab index holds sections P05.4 to P05.6, while its questions expect P05.1 to P05.5, so most cannot match.':'With all five sections in place, vectors lead in English.')+' Arabic stays weak because this vector model was trained mainly on English. When nothing matches, the scoring counts the first section as the result.'}
-$('q').onchange=ranks;['lab','five'].forEach(k=>$('set'+k).onclick=()=>{set=k;ranks()});ranks();
+ const show=(n,o,h)=>[o,`<b>${n}</b><br>${h}`],hit=(n,sc)=>{const c=S.chunks[order(sc)[0]],ok=c.ref===q.source;return Math.max(...sc)<=0?show(n,false,`<span class="no">${L('No matching words','لا توجد كلمات مطابقة')}</span>`):show(n,ok,`${yn(ok,c.ref,c.ref)} ${txt((c.lang==='ar'?docsAr:docs)[c.ref])}`)};
+ const rec=S.colab[q.question],good=rec===q.source;
+ $('ranks').innerHTML=`<p>${L('Expected section:','القسم المتوقع:')} <b>${en(q.source)}</b></p>`+list([hit(L('Keywords','الكلمات'),r.b),r.v?hit(L('Vectors','المتجهات'),r.v):show(L('Vectors','المتجهات'),null,L('No stored result for this question. Overall score is on the chart.','لا توجد نتيجة محفوظة لهذا السؤال. النسبة العامة في الرسم.')),r.v?hit(L('Combined','الجمع بينهما'),r.h):show(L('Combined','الجمع بينهما'),good,`${yn(good,rec,rec)} ${txt(L(docs,docsAr)[rec])}`)]);
+ $('score').innerHTML=[['en',L('English, 10 questions','الإنجليزية، 10 أسئلة')],['ar',L('Arabic, 5 questions','العربية، 5 أسئلة')]].map(([l,t])=>`<div class="grp">${t}</div><div>`+[['BM25',L('Keywords','الكلمات')],['Vectors',L('Vectors','المتجهات')],['Hybrid',L('Combined','الجمع بينهما')]].map(([k,n])=>{const v=Math.round(S.score[l][k]['Hit@1']*100);return row(n,v+'%',v,v===Math.round(100*Math.max(...Object.values(S.score[l]).map(x=>x['Hit@1']))))}).join('')+'</div>').join('');
+ $('why').textContent=L('In English, vectors and the combined search beat keywords. In Arabic, keywords and the combined search reach 60%, while vectors stay at 20% because this model was trained mainly on English. ','في الإنجليزية تتفوق المتجهات والجمع بينهما على الكلمات. وفي العربية يصل البحث بالكلمات والجمع بينهما إلى 60%، وتبقى المتجهات عند 20% لأن نموذجها دُرّب أساسًا على الإنجليزية. ')+(r.v?L('Keywords run live. The stored vector scores cover the English sections.','البحث بالكلمات يعمل مباشرة، ودرجات المتجهات المحفوظة تخص الأقسام الإنجليزية.'):L('Keywords run live. The combined result comes from the Colab run.','البحث بالكلمات يعمل مباشرة، ونتيجة الجمع بينهما من تشغيل Colab.'))}
+$('q').onchange=ranks;
 // Schema
-$('cmp').innerHTML=[...types,'incorrect_item'].map(t=>`<option>${t}</option>`).join('');
+$('cmp').innerHTML=[...types,'broken_box'].map(t=>`<option>${t}</option>`).join('');
 const isDate=s=>{const m=s.match(/^(\d{4})-(\d\d)-(\d\d)$/);if(!m)return false;const d=new Date(Date.UTC(m[1],m[2]-1,m[3]));return d.getUTCMonth()===m[2]-1&&d.getUTCDate()===+m[3]};
-function valid(){const c=/^[a-zA-Z\u0600-\u06FF0-9\s]+$/.test($('col').value),d=isDate($('dat').value),t=types.includes($('cmp').value);
- $('valid').innerHTML=list([['Color',c,'letters, digits and spaces only'],['Date',d,'must look like 2026-12-12'],['Complaint type',t,'not in the allowed list']].map(([n,o,w])=>[o,`${n}: ${yn(o,'valid',w)}`]))+end(c&&d&&t,c&&d&&t?'Accepted':'Sent back for repair')}
-['col','dat','cmp'].forEach(i=>$(i).oninput=valid);valid();
-const bad=['incorrect_item','wrong_product','wrong_feild','wrong_data','wrong_items'],fix=bad.map(()=>false);
-function rep(){$('rep').innerHTML=bad.map((b,i)=>`<button data-i="${i}" aria-pressed="${fix[i]}">${i+1}. ${fix[i]?'wrong_item':b}</button>`).join('');
- const k=fix.indexOf(true),n=k<0?5:k+1;$('repOut').innerHTML=list(bad.slice(0,n).map((b,i)=>[i===k,`Attempt ${i+1}: ${yn(i===k,'valid','invalid')}${i===k?'':i<4?', ask for a repair':''}`]))+end(k>=0,k<0?'Human review, 1 message in the queue':'Accepted, no person needed')}
-$('rep').onclick=e=>{const b=e.target.closest('button');if(b){fix[b.dataset.i]^=1;fix[b.dataset.i]=!!fix[b.dataset.i];rep();$('rep').children[b.dataset.i].focus()}};rep();
+function valid(){const c=/^[a-zA-Z\u0600-\u06FF0-9\s]+$/.test($('col').value),d=isDate($('dat').value),t=types.includes($('cmp').value),o=/^ORD[0-9]{5}$/.test($('oid').value);
+ $('valid').innerHTML=list([[L('Order ID','رقم الطلب'),o,L('must be ORD and five digits','يجب أن يكون ORD وخمسة أرقام')],[L('Color','اللون'),c,L('letters, digits and spaces only','حروف وأرقام ومسافات فقط')],[L('Date','التاريخ'),d,L('must look like 2026-12-12','يجب أن يكون بصيغة <bdi dir=ltr style=white-space:nowrap>2026-12-12</bdi>')],[L('Complaint type','نوع الشكوى'),t,L('not in the allowed list','ليس في القائمة المسموحة')]].map(([n,o,w])=>[o,`${n}: ${yn(o,L('valid','صحيح'),w)}`]))+end(o&&c&&d&&t,o&&c&&d&&t?L('Accepted','مقبول'):L('Sent back for repair','أُعيد للتصحيح'))}
+['oid','col','dat','cmp'].forEach(i=>$(i).oninput=valid);
+const bad=['incorrect_item','wrong_product','wrong_feild','wrong_data','wrong_items'],fix=bad.map((_,i)=>i===4);
+function rep(){$('rep').innerHTML=bad.map((b,i)=>`<button lang="en" dir="ltr" data-i="${i}" aria-pressed="${fix[i]}">${i+1}. ${fix[i]?'wrong_item':b}</button>`).join('');
+ const k=fix.indexOf(true),n=k<0?5:k+1;$('repOut').innerHTML=list(bad.slice(0,n).map((b,i)=>[i===k,`${L('Attempt','المحاولة')} ${i+1}: ${yn(i===k,L('valid','صحيحة'),L('invalid','غير صحيحة'))}${i===k?'':i<4?L(', ask for a repair','، طلب تصحيح'):''}`]))+end(k>=0,k<0?L('Human review, 1 message in the queue','مراجعة موظف، رسالة واحدة في القائمة'):L('Accepted, no person needed','مقبول، دون الحاجة إلى موظف'))}
+$('rep').onclick=e=>{const b=e.target.closest('button');if(b){fix[b.dataset.i]^=1;fix[b.dataset.i]=!!fix[b.dataset.i];rep();$('rep').children[b.dataset.i].focus()}};
 // Retry
-const errors={502:{type:'bad_gateway',message:'The model service did not respond.'},429:{type:'rate_limit',message:'Too many requests. Try again later.'},400:{type:'bad_request',message:'The request is not valid and needs fixing.'}};
+const errors={502:{type:'bad_gateway',message:['The model service did not respond.','خدمة النموذج لم تستجب']},429:{type:'rate_limit',message:['Too many requests. Try again later.','طلبات كثيرة، حاول لاحقًا']},400:{type:'bad_request',message:['The request is not valid and needs fixing.','الطلب غير صالح ويحتاج إلى تصحيح']}};
 const codes=[502,429,400,200],st=[502,502,502,502];
 function ret(){
- let wait=0,n=0,out='Fallback model replies';for(let i=0;i<4;i++){n=i+1;if(st[i]===200){out='Primary model replies';break}if(st[i]===400){out='Stops with an error';break}if(i<3)wait+=2*2**i}
- $('ret').innerHTML=st.map((s,i)=>`<button data-i="${i}" class="${i<n?'':'off'}">Attempt ${i+1} <span class="st">${ic(s===200)}<strong>${s}</strong></span></button>`+(i<3?`<span class="${i<n-1?'':'off'}" style="flex:${2**i} 1 0"><em>${2*2**i} s</em></span>`:'')).join('');
- $('retOut').innerHTML=[[out,'outcome'],[n,n===1?'attempt used':'attempts used'],[wait+' s','spent waiting']].map(([a,b])=>`<div><strong>${a}</strong><span>${b}</span></div>`).join('');
+ let wait=0,n=0,out=L('Fallback model replies','النموذج البديل يرد');for(let i=0;i<4;i++){n=i+1;if(st[i]===200){out=L('Primary model replies','النموذج الأساسي يرد');break}if(st[i]===400){out=L('Stops with an error','يتوقف مع خطأ');break}if(i<3)wait+=2*2**i}
+ $('ret').innerHTML=st.map((s,i)=>`<button data-i="${i}" class="${i<n?'':'off'}">${L('Attempt','المحاولة')} ${i+1} <span class="st">${ic(s===200)}<strong>${s}</strong></span></button>`+(i<3?`<span class="${i<n-1?'':'off'}" style="flex:${2**i} 1 0"><em>${2*2**i}${L(' s',' ث')}</em></span>`:'')).join('');
+ $('retOut').innerHTML=[[out,L('outcome','النتيجة')],[n,L(n===1?'attempt used':'attempts used','عدد المحاولات')],[wait+L(' s',' ث'),L('spent waiting','مدة الانتظار')]].map(([a,b])=>`<div><strong>${a}</strong><span>${b}</span></div>`).join('');
  // JSON of the last attempt that ran, then the fallback model's reply when every attempt failed
- const s=st[n-1],reply=(model,used)=>({status:200,model,reply:'yes! Thank you!',attempts_used:used}),boxes=[[s===200,`Attempt ${n} returned ${s}`,s===200?reply('Primary Model',n):{status:s,error:errors[s],attempt:n,will_retry:false}]];
- if(s!==200&&s!==400)boxes.push([true,'Fallback model returned 200',reply('Fallback Model',n)]);
+ const s=st[n-1],reply=(model,used)=>({status:200,model,reply:L('yes! Thank you!','نعم، شكرًا لك'),attempts_used:used}),boxes=[[s===200,L(`Attempt ${n} returned ${s}`,`المحاولة ${n} أرجعت ${s}`),s===200?reply('Primary Model',n):{status:s,error:{...errors[s],message:L(...errors[s].message)},attempt:n,will_retry:false}]];
+ if(s!==200&&s!==400)boxes.push([true,L('Fallback model returned 200','النموذج البديل أرجع 200'),reply('Fallback Model',n)]);
  $('retJson').className='two'+(boxes.length<2?' one':'');
  $('retJson').innerHTML=boxes.map(([o,h,j])=>`<div class="panel"><h3>${ic(o)}${h}</h3><pre>${esc(JSON.stringify(j,null,2)).replace(/&#34;(\w+)&#34;:/g,(m,k)=>/^(reply|error)$/.test(k)?`<mark>${m.slice(0,-1)}</mark>:`:`<span class="k">${m}</span>`)}</pre></div>`).join('')}
-$('ret').onclick=e=>{const b=e.target.closest('button');if(b){const i=b.dataset.i;st[i]=codes[(codes.indexOf(st[i])+1)%4];ret();$('ret').children[i*2].focus()}};ret();
+$('ret').onclick=e=>{const b=e.target.closest('button');if(b){const i=b.dataset.i;st[i]=codes[(codes.indexOf(st[i])+1)%4];ret();$('ret').children[i*2].focus()}};
 // Citation and normalise
-function cit(){const k=cite($('ans').value,{'P05.2':docs['P05.2'],'P51.2':'Returns must be requested within 7 days of delivery.'},['P05.2','P51.2'],['P05.2'],'12 days');
- const ok=Object.values(k).every(Boolean),say={Cited:'Has a citation',Exists:'The section exists',Given:'The model was shown it','In force':'The policy is in force',Supports:'It supports the answer'};$('cite').innerHTML=list(Object.entries(k).map(([n,v])=>[v,`${say[n]}: ${yn(v,'yes','no')}`]))+end(ok,ok?'Accepted':'Rejected')}
-$('ans').onchange=cit;cit();
-const norm=t=>t.replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toUpperCase();
+const says={en:['Within 12 days. [P05.2]','Within 10 days. [P51.2]','Within 12 days of delivery. [P05.9]','Within 12 days.'],ar:['خلال 12 يومًا. [P05.2]','خلال 10 أيام. [P51.2]','خلال 12 يومًا من التوصيل. [P05.9]','خلال 12 يومًا.']};
+function answers(){const k=Math.max(0,$('ans').selectedIndex);$('ans').innerHTML=says[L('en','ar')].map(x=>`<option>${esc(x)}</option>`).join('');$('ans').selectedIndex=k;$('ans').dir=L('ltr','rtl')}
+function cit(){const k=cite($('ans').value,{'P05.2':L(docs,docsAr)['P05.2'],'P51.2':L('Returns must be requested within 10 days of delivery.','يجب طلب الإرجاع خلال 10 أيام من التوصيل.')},['P05.2','P51.2'],['P05.2'],L('12 days','12 يومًا'));
+ const ok=Object.values(k).every(Boolean),say={Cited:L('Has a citation','يوجد مرجع'),Exists:L('The section exists','القسم موجود'),Given:L('The model was shown it','القسم عُرض على النموذج'),'In force':L('The policy is in force','السياسة سارية'),Supports:L('It supports the answer','يدعم الجواب')};$('cite').innerHTML=list(Object.entries(k).map(([n,v])=>[v,`${say[n]}: ${yn(v,L('yes','نعم'),L('no','لا'))}`]))+end(ok,ok?L('Accepted','مقبول'):L('Rejected','مرفوض'))}
+$('ans').onchange=cit;
+const norm=t=>t.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toUpperCase();
 const nor=()=>$('norOut').textContent=norm($('nor').value);$('nor').oninput=nor;nor();
-$('wf').innerHTML=row('Fixed workflow, 19 model calls','7,299 tokens',7299/33222*100)+row('Tool loop, 22 model calls','33,222 tokens',100,1);
+const wf=()=>$('wf').innerHTML=row(L('Fixed workflow, 19 model calls','سير العمل الثابت، 19 استدعاء للنموذج'),L('7,299 tokens','7,299 توكن'),7299/33222*100)+row(L('Tool loop, 22 model calls','حلقة الأدوات، 22 استدعاء للنموذج'),L('33,222 tokens','33,222 توكن'),100,1);
 const args={return_order:'22011',date:'2026-1-1'},s=JSON.stringify(args),nm='return_policies';
-const api={'Chat Completions':{choices:[{message:{tool_calls:[{function:{name:nm,arguments:s}}]},finish_reason:'tool_calls'}],usage:{prompt_tokens:118,completion_tokens:60}},Responses:{output:[{type:'function_call',name:nm,arguments:s}],status:'completed',usage:{input_tokens:118,output_tokens:60}},Messages:{content:[{type:'tool_use',name:nm,input:args}],stop_reason:'tool_use',usage:{input_tokens:118,output_tokens:60}}};
+const api={'Chat Completions':{choices:[{message:{tool_calls:[{function:{name:nm,arguments:s}}]},finish_reason:'tool_calls'}],usage:{prompt_tokens:146,completion_tokens:80}},Responses:{output:[{type:'function_call',name:nm,arguments:s}],status:'completed',usage:{input_tokens:146,output_tokens:80}},Messages:{content:[{type:'tool_use',name:nm,input:args}],stop_reason:'tool_use',usage:{input_tokens:146,output_tokens:80}}};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.links a').forEach(a=>a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-30% 0px -65%'});document.querySelectorAll('section').forEach(x=>io.observe(x));
-$('api').innerHTML=Object.entries(api).map(([k,v])=>`<div><h3>${k}</h3><pre>${esc(JSON.stringify(v,null,2)).replace(/&#34;(\w+)&#34;:/g,(m,k)=>/^(arguments|input|finish_reason|status|stop_reason|(prompt|completion|input|output)_tokens)$/.test(k)?`<mark>${m.slice(0,-1)}</mark>:`:`<span class="k">${m}</span>`)}</pre></div>`).join('');
-$('pairs').innerHTML=['الطَّلَب','إسترجاع','الشحنة 12345'].map(t=>`<span>${t}</span><span aria-hidden="true">←</span><b>${norm(t)}</b>`).join('');
+$('api').innerHTML=Object.entries(api).map(([k,v])=>`<div><h3 lang="en">${k}</h3><pre>${esc(JSON.stringify(v,null,2)).replace(/&#34;(\w+)&#34;:/g,(m,k)=>/^(arguments|input|finish_reason|status|stop_reason|(prompt|completion|input|output)_tokens)$/.test(k)?`<mark>${m.slice(0,-1)}</mark>:`:`<span class="k">${m}</span>`)}</pre></div>`).join('');
+$('pairs').innerHTML=['الطَّلَب','إسترجاع','طلب ١٢٣٤٥'].map(t=>`<span>${t}</span><span aria-hidden="true">←</span><b>${norm(t)}</b>`).join('');
+// Page language. Arabic opens first; index.html?lang=en opens in English.
+function lang(ar){AR=ar;const h=document.documentElement;h.lang=L('en','ar');h.dir=L('ltr','rtl');document.title=L('E-commerce assistant lab demo','عرض مساعد المتجر الذكي');
+ document.querySelectorAll('[data-ar]').forEach(e=>{e.dataset.en??=e.innerHTML;e.innerHTML=ar?e.dataset.ar:e.dataset.en});
+ document.querySelectorAll('[data-ar-label]').forEach(e=>{e.dataset.enLabel??=e.ariaLabel;e.ariaLabel=ar?e.dataset.arLabel:e.dataset.enLabel});
+ document.querySelectorAll('.other').forEach(e=>{e.lang=L('ar','en');e.dir=L('rtl','ltr')});
+ $('toAr').setAttribute('aria-pressed',ar);$('toEn').setAttribute('aria-pressed',!ar);
+ tmo();chat();langs();cost();ranks();valid();rep();ret();answers();cit();wf()}
+$('toAr').onclick=()=>AR||lang(true);$('toEn').onclick=()=>AR&&lang(false);lang(new URLSearchParams(location.search).get('lang')!=='en');
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

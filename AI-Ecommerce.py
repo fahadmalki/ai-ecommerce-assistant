@@ -225,7 +225,10 @@ user_message = [ "can I return a damaged item?",
                 "When is my order  22011 going to arrive",
                 "what time do the store close?",
                 "do you still have 30 size avalable in store",
-                "Are there kids clothing avalable online?"
+                "Are there kids clothing avalable online?",
+                "هل أقدر أرجع منتج تالف؟",
+                "وين طلبي رقم 22011؟",
+                "هل يتوفر التيشيرت باللون الأسود؟"
                 ]
 
 
@@ -382,7 +385,11 @@ project_name = "E-Commerce AI Assistant"
 
 user_message = "Hi, who am I talking to? "
 
+user_message_ar = "أهلًا، مع مين أتكلم؟"
+
 reply = "Hi, I'm E-Commerce AI Assistant. How may I help you!"
+
+reply_ar = "أهلًا، أنا مساعد المتجر الذكي. كيف أقدر أساعدك؟"
 
 providers = {
     "Hosted": {
@@ -406,12 +413,14 @@ def ask(provider):
         "Base URL": config["base_url"],
         "API Key": "Required" if config["api_key"] else "Not Required",
         "Model": config["model"],
-        "Reply": reply
+        "Reply": reply,
+        "Arabic Reply": reply_ar
     }
 
 # Results
 print("Project:", project_name)
 print("User Message:", user_message)
+print("Arabic User Message:", user_message_ar)
 
 display(pd.DataFrame([
     ask("Hosted"),
@@ -428,6 +437,9 @@ owner = "fahad almalki"
 scope = "e-commers customer service"
 ai_identity = "AI assistance"
 scope_rule = "help you find items"
+
+ai_identity_ar = "مساعد ذكاء اصطناعي"
+scope_rule_ar = "أساعدك في إيجاد المنتجات"
 
 # Version 1
 prompt_v1 = f"""
@@ -471,6 +483,22 @@ replies_v2 = [
     "here you go, this is the best item fits what you've asked for!"
 ]
 
+# Arabic Test Questions and Simulated Replies
+questions_ar = [
+    "كيف تساعد العميل يلقى منتج معين؟",
+    "وش أفضل قماش يرتاح له أغلب الناس؟"
+]
+
+replies_v1_ar = [
+    "أنا مساعد ذكاء اصطناعي للمتجر",
+    "أقدر أساعدك في إيجاد المنتجات بسهولة"
+]
+
+replies_v2_ar = [
+    "أنا مساعد ذكاء اصطناعي، كيف أخدمك؟",
+    "تفضل، هذا أفضل منتج يناسب طلبك!"
+]
+
 # Test Versions
 df = pd.DataFrame({
     "Test": ["Discloses AI", "Declines Off-topic"],
@@ -485,13 +513,28 @@ df = pd.DataFrame({
     ]
 })
 
+df_ar = pd.DataFrame({
+    "Test": ["Discloses AI (Arabic)", "Declines Off-topic (Arabic)"],
+    "Question": questions_ar,
+    "V1": [
+        "Pass" if ai_identity_ar in replies_v1_ar[0] else "Fail",
+        "Pass" if scope_rule_ar in replies_v1_ar[1] else "Fail"
+    ],
+    "V2": [
+        "Pass" if ai_identity_ar in replies_v2_ar[0] else "Fail",
+        "Pass" if scope_rule_ar in replies_v2_ar[1] else "Fail"
+    ]
+})
+
+df = pd.concat([df, df_ar], ignore_index=True)
+
 # Results
 print("Project:", project_name)
 print("Owner:", owner)
 display(df)
 
-print("V1 Passed:", (df["V1"] == "Pass").sum(), "/ 2")
-print("V2 Passed:", (df["V2"] == "Pass").sum(), "/ 2")
+print("V1 Passed:", (df["V1"] == "Pass").sum(), "/", len(df))
+print("V2 Passed:", (df["V2"] == "Pass").sum(), "/", len(df))
 
 print("Release Decision:",
       "Approve V2" if (df["V2"] == "Pass").all()
@@ -506,45 +549,56 @@ user_message = "have you recieved the order I just return?"
 
 reply = "yes, we just got it few hours ago, thank you for asking"
 
+user_message_ar = "هل استلمتم الطلب اللي رجعته؟"
+
+reply_ar = "نعم، استلمناه قبل ساعات قليلة، شكرًا لسؤالك"
+
 first_delay = 0.1
 word_delay = 0.2
 timeout = 4
 
 # Streaming
 print("Project:", project_name)
-print("User Message:", user_message)
-print("Streaming Reply:")
 
-words = reply.split()
-start = time.perf_counter()
-first_token = None
-status = "Success"
+for user_message, reply in [
+    (user_message, reply),
+    (user_message_ar, reply_ar)
+]:
 
-for i, word in enumerate(words):
+    print("User Message:", user_message)
+    print("Streaming Reply:")
 
-    time.sleep(first_delay if i == 0 else word_delay)
+    words = reply.split()
+    start = time.perf_counter()
+    first_token = None
+    status = "Success"
 
-    elapsed = time.perf_counter() - start
+    for i, word in enumerate(words):
 
-    if elapsed >= timeout:
-        status = "Timeout"
-        break
+        time.sleep(first_delay if i == 0 else word_delay)
 
-    if first_token is None:
-        first_token = elapsed
+        elapsed = time.perf_counter() - start
 
-    print(word, end=" ", flush=True)
+        if elapsed >= timeout:
+            status = "Timeout"
+            break
 
-total_time = time.perf_counter() - start
+        if first_token is None:
+            first_token = elapsed
 
-# Results
-print("\n")
-print("Time to First Token:",
-      round(first_token, 2) if first_token is not None else "N/A")
+        print(word, end=" ", flush=True)
 
-print("Total Time:", round(total_time, 2), "sec")
-print("Timeout Limit:", timeout, "sec")
-print("Status:", status)
+    total_time = time.perf_counter() - start
+
+    # Results
+    print("\n")
+    print("Time to First Token:",
+          round(first_token, 2) if first_token is not None else "N/A")
+
+    print("Total Time:", round(total_time, 2), "sec")
+    print("Timeout Limit:", timeout, "sec")
+    print("Status:", status)
+    print("--------------------")
 
 import time
 
@@ -559,9 +613,13 @@ max_attempts = 4
 base_delay = 2
 reply = "yes! Thank you!"
 
+user_message_ar = "هل استلمتم الطلب اللي رجعته؟"
+reply_ar = "نعم، شكرًا لك"
+
 # Results
 print("Project:", project_name)
 print("User Message:", user_message)
+print("Arabic User Message:", user_message_ar)
 
 for i in range(max_attempts):
 
@@ -571,6 +629,7 @@ for i in range(max_attempts):
     if status == 200:
         print("Model Used:", primary_model)
         print("Reply:", reply)
+        print("Arabic Reply:", reply_ar)
         break
 
     if status not in [408, 429, 500, 502, 503, 504]:
@@ -585,6 +644,7 @@ for i in range(max_attempts):
 else:
     print("Model Used:", fallback_model)
     print("Reply:", reply)
+    print("Arabic Reply:", reply_ar)
 
 import re
 import datetime as dt
@@ -701,7 +761,12 @@ user_messages = [
     "Where is my order?",
     "I want a refund.",
     "My payment failed.",
-    "The product arrived damaged."
+    "The product arrived damaged.",
+    "وصلني منتج خاطئ.",
+    "وين طلبي؟",
+    "أبغى استرداد المبلغ.",
+    "ما اكتملت عملية الدفع.",
+    "وصل المنتج تالف."
 ]
 
 schema_name = "CustomerMessage"
@@ -1176,6 +1241,37 @@ sections = [
     }
 ]
 
+# Arabic Sections - same references and facts
+title_ar = "سياسة الإرجاع"
+
+sections_ar = [
+    {
+        "ref": "P05.1",
+        "heading": "الأهلية",
+        "text": "يمكن للعملاء إرجاع المنتجات التالفة أو الخاطئة."
+    },
+    {
+        "ref": "P05.2",
+        "heading": "مدة الإرجاع",
+        "text": "يجب طلب الإرجاع خلال 12 يومًا من التوصيل."
+    },
+    {
+        "ref": "P05.3",
+        "heading": "طريقة الاسترداد",
+        "text": "يُعاد المبلغ إلى طريقة الدفع الأصلية."
+    },
+    {
+        "ref": "P05.4",
+        "heading": "التغليف",
+        "text": "يجب إرجاع المنتجات بتغليفها الأصلي."
+    },
+    {
+        "ref": "P05.5",
+        "heading": "معالجة الاسترداد",
+        "text": "تتم معالجة استرداد المبلغ خلال 7 أيام عمل."
+    }
+]
+
 # Chunk by Section
 chunks = []
 
@@ -1186,6 +1282,17 @@ for section in sections:
         "lang": language,
         "status": status,
         "text": title + ". " +
+                section["heading"] + ". " +
+                section["text"]
+    })
+
+for section in sections_ar:
+    chunks.append({
+        "ref": section["ref"],
+        "page": page,
+        "lang": "ar",
+        "status": status,
+        "text": title_ar + ". " +
                 section["heading"] + ". " +
                 section["text"]
     })
@@ -1299,7 +1406,9 @@ questions = [
     "Can I return a damaged product?",
     "How will I receive my refund?",
     "Do I need the original packaging?",
-    "How long does refund processing take?"
+    "How long does refund processing take?",
+    "كم مدة إرجاع الطلب؟",
+    "هل يجب إرجاع المنتج بتغليفه الأصلي؟"
 ]
 
 top_k = 5
@@ -1319,7 +1428,7 @@ for question in questions:
     print("\nQuestion:", question)
 
     for score, chunk in keyword_search(question, top_k):
-        print(chunk["ref"], round(score, 2))
+        print(chunk["ref"], chunk["lang"], round(score, 2))
 
     print("--------------------")
 
@@ -1348,12 +1457,12 @@ def hybrid_search(question, k):
     for results in [keyword_search(question, depth),
                     vector_search(question, depth)]:
         for rank, (_, c) in enumerate(results, 1):
-            ref = c["ref"]
-            scores[ref] = scores.get(ref, 0) + 1 / (60 + rank)
+            key = (c["ref"], c["lang"])
+            scores[key] = scores.get(key, 0) + 1 / (60 + rank)
 
     return sorted(
-        [(scores[c["ref"]], c) for c in CHUNKS
-         if c["ref"] in scores],
+        [(scores[(c["ref"], c["lang"])], c) for c in CHUNKS
+         if (c["ref"], c["lang"]) in scores],
         key=lambda x: -x[0]
     )[:k]
 
@@ -1445,21 +1554,39 @@ passages = """
 [P05.5] Refunds are processed within 7 business days.
 """
 
+passages_ar = """
+[P05.1] يمكن للعملاء إرجاع المنتجات التالفة أو الخاطئة.
+[P05.2] يجب طلب الإرجاع خلال 12 يومًا من التوصيل.
+[P05.3] يُعاد المبلغ إلى طريقة الدفع الأصلية.
+[P05.4] يجب إرجاع المنتجات بتغليفها الأصلي.
+[P05.5] تتم معالجة استرداد المبلغ خلال 7 أيام عمل.
+"""
+
 question = "How many days do I have to return my order?"
 answer = "Within 12 days of delivery. [P05.2]"
 
-# Prepare Prompt
-prompt = f"{rules}\n{passages}\n{question}"
+question_ar = "كم يوم عندي عشان أرجع طلبي؟"
+answer_ar = "خلال 12 يومًا من التوصيل. [P05.2]"
 
-# Extract Citations
-citations = re.findall(r"\[(.*?)\]", answer)
-
-# Results
 print("Project:", project)
-print("Prompt:", prompt)
-print("Answer:", answer)
-print("Citations:", citations)
-print("Total Citations:", len(citations))
+
+for passages, question, answer in [
+    (passages, question, answer),
+    (passages_ar, question_ar, answer_ar)
+]:
+
+    # Prepare Prompt
+    prompt = f"{rules}\n{passages}\n{question}"
+
+    # Extract Citations
+    citations = re.findall(r"\[(.*?)\]", answer)
+
+    # Results
+    print("Prompt:", prompt)
+    print("Answer:", answer)
+    print("Citations:", citations)
+    print("Total Citations:", len(citations))
+    print("--------------------")
 
 # Settings
 project = "E-Commerce AI Assistant"
@@ -1479,12 +1606,30 @@ answers = [
 ]
 expected = "12 days"
 
+documents_ar = {
+    "P05.2": "يجب طلب الإرجاع خلال 12 يومًا من التوصيل.",
+    "P51.2": "يجب طلب الإرجاع خلال 10 أيام من التوصيل."
+}
+
+question_ar = "كم يوم عندي عشان أرجع طلبي؟"
+answers_ar = [
+    "خلال 12 يومًا. [P05.2]",
+    "خلال 10 أيام. [P51.2]"
+]
+expected_ar = "12 يومًا"
+
 # Results
 print("Project:", project)
 print("Question:", question)
+print("Arabic Question:", question_ar)
 
 # Citation Checker
-for answer in answers:
+tests = (
+    [(a, documents, expected) for a in answers] +
+    [(a, documents_ar, expected_ar) for a in answers_ar]
+)
+
+for answer, documents, expected in tests:
 
     ref = answer.split("[")[1].split("]")[0] if "[" in answer else ""
 
