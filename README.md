@@ -3,7 +3,11 @@
 A lab project for the **Building AI Agent Systems** course (Days 1 to 3), by **Fahad Almalki**.
 It takes the building blocks from the course labs and adapts them to an Arabic and English customer support assistant for an online store.
 
-**[Open the live demo](https://fahadmalki.github.io/ai-ecommerce-assistant/)** · **[Read the code](AI-Ecommerce.py)**
+<h2 align="center">
+  <a href="https://fahadmalki.github.io/ai-ecommerce-assistant/"><kbd>&nbsp;&nbsp;▶&nbsp; Demo Project&nbsp;&nbsp;</kbd></a>
+</h2>
+
+<p align="center"><a href="AI-Ecommerce.py">Read the code</a></p>
 
 > **Scope:** no language model answers customers yet. Replies, orders and store policies are sample data. The project shows the steps around a model: cost, validation, tools, search and citations.
 
